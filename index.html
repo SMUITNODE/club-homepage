@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[동아리 이름] 소개</title>
+<meta name="description" content="팀 프로젝트, 실서비스 기여, 정기 개발 세미나, 데모데이를 하는 선문대학교 개발 학술 동아리">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-sans);color:var(--text);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere;transition:background-color 600ms var(--ease),color 600ms var(--ease)}
+/* 장면마다 바탕을 바꾼다. 색은 모두 tokens.css에서 가져온다 */
+body[data-look=green]{--bg:var(--green-600);--text:#fff;--text-sub:#fff;--brand:#fff;--brand-hover:var(--green-100);--on-brand:var(--green-700);--control-line:#fff}
+body[data-look=light]{--bg:var(--green-100);--text-sub:var(--gray-700);--control-line:#5f7a69}
+
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y}
+main{position:relative;pointer-events:none}
+.scene{height:170svh}
+.scene:last-child{height:100svh}
+.pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;max-width:calc(1280px + 2*var(--gutter));margin-inline:auto;padding:64px var(--gutter) 0}
+.copy{width:min(30rem,36vw);pointer-events:auto}
+h1,h2{letter-spacing:var(--tracking-tight);line-height:var(--leading-tight);text-wrap:balance}
+h1{font-size:clamp(2.25rem,1rem + 3vw,3.75rem)}
+h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
+.copy p{font-size:var(--text-lead);color:var(--text-sub);margin-top:var(--space-5);max-width:27em;text-wrap:pretty}
+.copy small{display:block;font-size:var(--text-small);color:var(--text-sub);margin-top:var(--space-5)}
+
+.btn{font:var(--weight-medium) var(--text-body)/1 var(--font-sans);display:inline-flex;align-items:center;height:48px;margin-top:var(--space-6);padding-inline:20px;border-radius:var(--radius-md);background:var(--brand);color:var(--on-brand);text-decoration:none;transition:background-color var(--duration-fast) var(--ease),transform var(--duration-fast) var(--ease)}
+.btn:hover{background:var(--brand-hover)}
+.btns{display:flex;flex-wrap:wrap;gap:0 var(--space-2)}
+.btn.line{background:none;color:var(--text);box-shadow:inset 0 0 0 1px var(--control-line)}
+.btn.line:hover{background:var(--brand-hover);color:var(--on-brand)}
+.btn:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:var(--radius-sm)}
+
+.top{position:fixed;inset:0 0 auto;z-index:5;background:var(--bg);transition:background-color 600ms var(--ease)}
+.top>div{height:64px;max-width:calc(1280px + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.top a{color:inherit;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:var(--space-5)}
+.top nav a{font-weight:var(--weight-medium);padding-block:var(--space-2)}
+.top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--space-4);top:var(--space-4);z-index:9;background:var(--bg);padding:var(--space-3)}
+
+.picks{border:0;padding:0;margin-top:var(--space-6);display:grid;gap:var(--space-2)}
+.picks legend{position:absolute;clip-path:inset(50%)}
+.picks label{position:relative;display:grid;gap:2px;padding:var(--space-4) var(--space-5);background:#fff;color:var(--gray-900);border-radius:var(--radius-md);cursor:pointer;transition:background-color var(--duration-fast) var(--ease),color var(--duration-fast) var(--ease)}
+.picks input{position:absolute;opacity:0}
+.picks b{font-size:var(--text-lead);line-height:1.4}
+.picks span{font-size:var(--text-small);line-height:1.5;color:var(--gray-600)}
+.picks label:hover{background:var(--gray-100)}
+.picks label:has(:checked){background:var(--green-700);color:#fff}
+.picks label:has(:checked) span{color:#fff}
+.picks label:has(:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+
+.list{list-style:none;padding:0;margin-top:var(--space-6);border-top:1px solid var(--text)}
+.list a{display:block;padding-block:var(--space-4);border-bottom:1px solid var(--text);color:inherit;text-decoration:none;transition:background-color var(--duration-fast) var(--ease),box-shadow var(--duration-fast) var(--ease)}
+.list b{display:block;font-size:var(--text-h3);line-height:1.4}
+.list span{color:var(--text-sub)}
+.list a:hover,.list a:focus-visible{background:var(--green-700);color:#fff;box-shadow:calc(-1*var(--space-4)) 0 var(--green-700)}
+.list a:hover span,.list a:focus-visible span{color:#fff}
+
+.acts{position:fixed;z-index:4;left:max(var(--gutter),calc((100% - 1280px)/2));bottom:var(--space-6);display:flex;gap:var(--space-5);opacity:0;visibility:hidden;transition:opacity var(--duration-base) var(--ease),visibility var(--duration-base)}
+.acts.show{opacity:1;visibility:visible}
+.acts a{color:var(--text-sub);text-decoration:none;font-size:var(--text-small);font-weight:var(--weight-medium);padding-block:var(--space-2);border-top:2px solid var(--control-line)}
+.acts a:hover{color:var(--text)}
+.acts [aria-current]{color:var(--text);font-weight:var(--weight-bold);border-color:var(--text)}
+
+.long{font-size:clamp(1.75rem,1.1rem + 1.7vw,2.75rem)}
+.long span{white-space:nowrap}
+.tag{position:fixed;left:0;top:0;pointer-events:none;opacity:0;font-weight:var(--weight-bold);background:var(--gray-900);color:#fff;font-size:var(--text-small);line-height:1;padding:8px 12px;border-radius:var(--radius-sm);transition:opacity var(--duration-base) var(--ease);white-space:nowrap}
+
+@media (max-width:1200px){
+  .pin{align-items:flex-end;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+  .copy{width:min(100%,30rem)}
+  .copy p{font-size:var(--text-body);margin-top:var(--space-3)}
+  .btn{margin-top:var(--space-5)}
+  .copy small{margin-top:var(--space-4)}
+  .top nav{gap:var(--space-4)}
+  .acts{top:64px;bottom:auto;gap:var(--space-4)}
+  .list{margin-top:var(--space-4)}
+  .list a{padding-block:var(--space-3)}
+  .list span{font-size:var(--text-small)}
+  .picks{margin-top:var(--space-4)}
+  .picks label{padding:var(--space-3) var(--space-4)}
+  .picks b{font-size:var(--text-body)}
+}
+/* 높이가 낮은 화면: 글을 줄이고 아래 활동 메뉴 자리를 비워 둔다 */
+@media (min-width:1201px) and (max-height:800px){
+  .pin{padding-bottom:72px}
+  h2{font-size:2.5rem}
+  .copy p{font-size:var(--text-body);margin-top:var(--space-4)}
+  .list,.picks{margin-top:var(--space-5)}
+  .list a,.picks label{padding-block:var(--space-3)}
+}
+@media (max-width:1200px) and (max-height:740px){
+  .pin{padding-bottom:var(--space-5)}
+  h2,.long{font-size:1.75rem}
+  .list a{padding-block:6px}
+  .tag{font-size:.75rem;padding:5px 8px}
+  .list b{font-size:var(--text-body)}
+  .picks label{padding-block:var(--space-2)}
+}
+@media (max-width:480px){
+  .acts{right:var(--gutter);gap:0;justify-content:space-between}
+  .acts a{font-size:min(var(--text-small),3.6vw)}
+}
+@media (max-height:480px){
+  .copy{width:44vw}
+  h1,h2,.long{font-size:1.5rem}
+  .copy p,.copy small{font-size:var(--text-small);margin-top:var(--space-2)}
+  .btn{margin-top:var(--space-3)}
+  .list span,.picks span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.top{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-look="green">
+<a class="skip" href="#main">본문으로 바로가기</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="top"><div>
+  <a href="#main"><b>[동아리 이름]</b></a>
+  <nav aria-label="주 메뉴"><a href="#main" aria-current="page">소개</a><a href="activity.html">활동</a><a href="recruit.html">리쿠르팅</a></nav>
+</div></header>
+<nav class="acts" aria-label="활동 소개"><a href="#team">팀 프로젝트</a><a href="#contribute">실서비스 기여</a><a href="#seminar">정기 세미나</a><a href="#demoday">데모데이</a></nav>
+<div class="tag">팀 프로젝트</div><div class="tag">실서비스 기여</div><div class="tag">정기 세미나</div><div class="tag">데모데이</div><div class="tag">화면</div><div class="tag">서버</div><div class="tag">데이터</div>
+
+<main id="main">
+  <section class="scene" data-look="green"><div class="pin"><div class="copy">
+    <h1>쓰이는 서비스를<br>만드는 개발&nbsp;동아리</h1>
+    <p>[동아리 이름]은 선문대학교 개발 학술 동아리입니다. 팀으로 새 서비스를 만들고, 이미 쓰이고 있는 서비스에도 기능을 더합니다. 첫 기수인 1기를 모집합니다.</p>
+    <div class="btns"><a class="btn" href="recruit.html">1기 리쿠르팅 신청</a><a class="btn line" href="#what">어떤 활동을 하나요</a></div>
+    <small>조각을 눌러 보세요.</small>
+  </div></div></section>
+
+  <section class="scene" id="what" data-look="light"><div class="pin"><div class="copy">
+    <h2>네 가지 활동</h2>
+    <ul class="list">
+      <li><a href="#team"><b>팀 프로젝트</b><span>팀을 꾸려 새 서비스를 처음부터 만듭니다</span></a></li>
+      <li><a href="#contribute"><b>실서비스 기여</b><span>쓰이고 있는 서비스를 분석하고 기능을 더합니다</span></a></li>
+      <li><a href="#seminar"><b>정기 개발 세미나</b><span>개발하며 배운 것을 발표하고 묻습니다</span></a></li>
+      <li><a href="#demoday"><b>데모데이</b><span>만든 결과물을 시연하고 의견을 듣습니다</span></a></li>
+    </ul>
+  </div></div></section>
+
+  <section class="scene" id="team" data-look="dark"><div class="pin"><div class="copy">
+    <h2>팀을 꾸려 새 서비스를 만듭니다</h2>
+    <p>동아리원끼리 팀을 이뤄 기획부터 출시까지 맡습니다. 각자 만든 조각을 쌓아 서비스 하나를 완성합니다.</p>
+  </div></div></section>
+
+  <section class="scene" data-look="dark"><div class="pin"><div class="copy">
+    <h2>목표는 실제&nbsp;출시까지</h2>
+    <p>팀 프로젝트는 출시를 목표로 잡습니다. 완성한 서비스를 사람들이 직접 쓸 수 있게 내놓는 것까지 해 봅니다.</p>
+  </div></div></section>
+
+  <section class="scene" id="contribute" data-look="light"><div class="pin"><div class="copy">
+    <h2>쓰이고 있는 서비스를 분석합니다</h2>
+    <p>총학생회 홈페이지처럼 실제로 운영하는 서비스의 구조와 코드를 학습합니다. 화면, 서버, 데이터가 어떻게 이어지는지 익힙니다.</p>
+  </div></div></section>
+
+  <section class="scene" data-look="light"><div class="pin"><div class="copy">
+    <h2>고도화할 기능을 직접 개발</h2>
+    <p>분석한 서비스에 작은 기능 하나를 더해 봅니다. 하나 골라 끼워 보세요.</p>
+    <fieldset class="picks"><legend>더할 기능 고르기</legend>
+      <label><input type="radio" name="pick" value="0"><b>공지 검색</b><span>지난 공지를 낱말로 찾습니다</span></label>
+      <label><input type="radio" name="pick" value="1"><b>행사 일정 구독</b><span>학교 행사를 내 달력에서 봅니다</span></label>
+      <label><input type="radio" name="pick" value="2"><b>건의 답변 알림</b><span>답변이 달리면 바로 알려 줍니다</span></label>
+    </fieldset>
+  </div></div></section>
+
+  <section class="scene" id="seminar" data-look="dark"><div class="pin"><div class="copy">
+    <h2 class="long">막혔던 문제, 서로의 개발 지식을 나누는 정기&nbsp;세미나</h2>
+    <p>개발하면서 어디서 막혔고 어떻게 풀었는지, 모두가 알았으면 하는 개발 지식을 발표하고, 서로 묻고 답합니다.</p>
+  </div></div></section>
+
+  <section class="scene" id="demoday" data-look="light"><div class="pin"><div class="copy">
+    <h2>만든 것을 직접 보여 주는 데모데이</h2>
+    <p>팀 프로젝트와 실서비스 기여로 만든 결과물을 시연합니다. 직접 써 본 사람들의 의견을 듣고 다음에 고칠 점을 찾습니다.</p>
+  </div></div></section>
+
+  <section class="scene" data-look="green"><div class="pin"><div class="copy">
+    <h2 class="long">함께 <span>[동아리 이름]을</span> 만들어나갈 초기&nbsp;멤버를 모집합니다</h2>
+    <p>첫 모집인 1기의 자리가 비어 있습니다. 서비스를 만들고, 분석하고, 발표할 사람을 기다립니다.</p>
+    <a class="btn" href="recruit.html">1기 리쿠르팅 신청</a>
+    <small>초록 조각을 눌러 빈자리를 채워 보세요.</small>
+  </div></div></section>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mix = (a, b, f) => a + (b - a) * f;
+const smooth = f => f * f * (3 - 2 * f);
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const narrow = matchMedia('(max-width:1200px)');
+const scenes = $$('.scene'), copies = $$('.copy');
+
+/* ---------- 고르기 ---------- */
+const PICKS = ['공지 검색', '행사 일정 구독', '건의 답변 알림'];
+let pick = -1, onPick = () => {};
+for (const r of $$('[name=pick]')) { if (r.checked) pick = +r.value; r.addEventListener('change', () => { pick = +r.value; onPick(); }); } // 새로고침 뒤 되살아난 선택도 반영
+
+/* 활동 목록을 가리키면 같은 활동의 블록이 떠오른다 */
+let lit = -1;
+$$('.list a').forEach((a, i) => { for (const [e, v] of [['pointerenter', i], ['pointerleave', -1], ['focus', i], ['blur', -1]]) a.addEventListener(e, () => { lit = v; }); });
+const actNav = document.querySelector('.acts'), actLinks = $$('.acts a'), actOf = [-1, -1, 0, 0, 1, 1, 2, 3, -1];
+
+/* ---------- 스크롤 위치: 0은 첫 장면, 1은 둘째 장면 … ---------- */
+function progress() {
+  const vh = innerHeight; let t = 0;
+  scenes.forEach((s, i) => { if (i) t += clamp(1 - s.getBoundingClientRect().top / vh); });
+  scenes.forEach((s, i) => { copies[i].style.opacity = calm.matches ? 1 : clamp(1.25 - Math.abs(t - i) * 2.5); copies[i].style.visibility = Math.abs(t - i) > .6 ? 'hidden' : ''; });
+  const act = actOf[Math.round(t)];
+  actNav.classList.toggle('show', act >= 0);
+  actLinks.forEach((a, i) => i === act ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  document.body.dataset.look = scenes[Math.round(t)].dataset.look;
+  if (scenes[Math.round(t)].dataset.look === 'dark') document.body.dataset.theme = 'dark'; else delete document.body.dataset.theme;
+  return t;
+}
+let t = progress();
+const onScroll = () => { t = progress(); };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+
+/* ---------- 블록 화면 그리기 (단위는 블록 크기) ---------- */
+const INK = '#131915', SOFT = '#dfe4e1', MID = '#98a19c', GREEN = '#008542', LIME = '#6be592';
+const F = '"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif';
+function face(w, d, draw, bg = '#ffffff') {
+  const k = 130, c = document.createElement('canvas'); c.width = w * k; c.height = d * k;
+  const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = bg; g.fillRect(0, 0, w, d); g.textBaseline = 'middle';
+  const h = {
+    text: (s, x, y, size, color = INK, weight = 700) => { g.font = `${weight} ${size}px ${F}`; g.fillStyle = color; g.fillText(s, x, y); },
+    box: (x, y, a, b, color, r = .08) => { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, a, b, r); g.fill(); },
+    line: (x, y, a, b, color = INK, lw = .06) => { g.strokeStyle = color; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(a, b); g.stroke(); },
+    ring: (x, y, r, color = INK, lw = .07) => { g.strokeStyle = color; g.lineWidth = lw; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); }, g };
+  draw(h);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx;
+}
+const faces = {
+  logo: h => { h.box(.25, .24, .42, .42, GREEN, .1); h.text('총학생회', .85, .47, .4); },
+  menu: h => ['공지', '행사', '제휴', '건의함'].forEach((s, i) => h.text(s, .4 + i * 1.35, .47, .32, INK, 500)),
+  hero: h => { h.text('이번 주', .35, .6, .44, '#fff'); h.text('행사 안내', .35, 1.15, .44, '#fff'); h.box(.35, 1.75, 1.5, .5, '#fff', .12); h.text('자세히', .72, 2.01, .26, GREEN); h.box(3, 1.35, 1, .9, LIME, .1); h.box(2.55, .4, .75, .75, '#024d24', .1); },
+  side: h => { h.box(.2, .2, 1.4, 1.2, LIME); h.box(.2, 1.6, 1.1, .16, SOFT); h.box(.2, 1.95, 1.4, .16, SOFT); },
+  notice: h => { h.text('공지사항', .3, .45, .34); ['간식 행사 신청', '축제 부스 모집', '사물함 배정 안내', '회의록 공개'].forEach((s, i) => { h.text(s, .3, .98 + i * .42, .23, '#4d5550', 500); h.box(2.75, .92 + i * .42, .35, .1, SOFT, .04); }); },
+  cal: h => { h.text('행사 일정', .3, .45, .34); for (let i = 0; i < 28; i++) h.box(.3 + i % 7 * .38, .85 + (i / 7 | 0) * .45, .29, .34, [9, 10, 19].includes(i) ? GREEN : '#eff3f1', .06); },
+  partner: h => { h.text('제휴 업체', .3, .4, .3); [0, 1, 2, 3].forEach(i => h.box(.3 + i * .62, .7, .5, .38, i === 1 ? LIME : SOFT, .08)); },
+  suggest: h => { h.text('건의함', .3, .4, .3); h.box(.3, .7, 1.8, .38, '#eff3f1', .08); h.box(2.2, .7, .5, .38, GREEN, .08); },
+  f1: h => { h.box(.3, .24, 2.6, .12, SOFT, .05); h.box(3.2, .24, 1.4, .12, SOFT, .05); },
+  f2: h => { h.box(.3, .24, 1.8, .12, SOFT, .05); }
+};
+const bars = (h, rows, x, y, gap, th = .13) => rows.forEach((row, i) => { let at = x; row.forEach(([len, c]) => { if (c) h.box(at, y + i * gap, len, th, c, th / 2); at += len + .12; }); });
+const DIM = '#5d6761', W_ = '#ffffff';
+const CODE = [[[.7, LIME], [1.3, W_]], [[.2], [.9, DIM], [1.1, W_]], [[.2], [.5, LIME], [1.5, DIM]], [[.55], [1.2, W_], [.6, LIME]], [[.55], [.8, DIM]], [[.2], [1, W_]], [[.3, LIME]]];
+const person = (h, x, y, n, c) => { h.g.fillStyle = c; h.g.beginPath(); h.g.arc(x, y, .3 * n, 0, 7); h.g.fill(); h.g.beginPath(); h.g.arc(x, y + .98 * n, .55 * n, Math.PI, 0); h.g.fill(); };
+const art = {
+  // 동아리 작업판
+  code: h => { h.text('main.js', .35, .42, .28, MID, 500); bars(h, CODE, .35, .9, .33, .15); h.box(3.9, .9, 1.1, 2.1, '#2b332e', .1); bars(h, [[[.7, DIM]], [[.5, DIM]], [[.6, LIME]], [[.4, DIM]]], 4.08, 1.12, .32); },
+  phone: h => { h.box(.7, .2, .5, .1, SOFT); h.text('오늘', .25, .6, .3); h.box(.25, .9, 1.4, .8, LIME, .12); h.box(.25, 1.82, .64, .64, SOFT, .1); h.box(1.01, 1.82, .64, .64, SOFT, .1); h.box(.25, 2.85, 1.4, .42, GREEN, .12); },
+  deck: h => { h.text('세미나', .25, .45, .36, W_); h.box(.25, .8, 1.1, .12, '#7fd0a0'); h.box(.25, 1.05, .8, .12, '#7fd0a0'); h.box(1.6, .95, .16, .45, LIME, .03); h.box(1.82, .7, .16, .7, W_, .03); },
+  memo: h => { h.text('할 것', .18, .38, .27); bars(h, [[[.7, '#7fbf96']], [[.5, '#7fbf96']], [[.62, '#7fbf96']]], .18, .75, .25, .09); },
+  check: h => [0, 1, 2].forEach(i => { h.box(.18, .3 + i * .42, .26, .26, i < 2 ? GREEN : SOFT, .06); h.box(.55, .38 + i * .42, .38, .1, SOFT); }),
+  chat: h => { h.box(.25, .3, 1.8, .55, SOFT, .2); h.text('올렸어요', .45, .59, .28, INK, 500); h.box(1.15, 1.05, 1.8, .55, GREEN, .2); h.text('확인할게요', 1.33, 1.34, .28, W_, 500); h.box(.25, 1.8, 1.3, .55, SOFT, .2); h.text('좋아요', .45, 2.09, .28, INK, 500); },
+  board: h => ['할 일', '하는 중', '끝'].forEach((t, i) => { h.text(t, .25 + i * .9, .4, .22); h.box(.2 + i * .9, .65, .8, 2.15, '#eff3f1', .1); for (let n = 0; n < [3, 2, 2][i]; n++) h.box(.28 + i * .9, .75 + n * .5, .64, .4, i === 1 ? LIME : W_, .07); }),
+  keys: h => { for (let i = 0; i < 9; i++) h.box(.2 + i * .47, .14, .39, .32, i === 8 ? GREEN : '#eff3f1', .06); },
+  term: h => h.text('$ git push', .25, .31, .27, LIME, 500),
+  strip: h => { h.box(.2, .24, 1.6, .12, SOFT); h.box(.2, .24, 1.1, .12, GREEN); },
+  seat: h => { h.text('1기', .28, .92, 1.2); h.text('당신의 자리', .32, 2.32, .34, '#024d24'); person(h, 2.6, 1.72, .75, INK); },
+  // 출시: 서로 다른 예시 서비스
+  map: h => { h.box(.2, .2, 3, 2.4, '#d4f7dd', .06); [[.2, .9, 3.2, 1.3], [1.1, .2, .8, 2.6], [2.2, .2, 2.5, 2.6]].forEach(l => h.line(...l, W_, .16)); h.g.fillStyle = GREEN; h.g.beginPath(); h.g.arc(1.7, 1.25, .28, 0, 7); h.g.fill(); h.g.beginPath(); h.g.moveTo(1.46, 1.38); h.g.lineTo(1.94, 1.38); h.g.lineTo(1.7, 1.85); h.g.fill(); h.box(1.6, 1.15, .2, .2, W_, .1); },
+  table: h => { h.box(.2, .2, 1.4, 2.4, '#eff3f1', .06); [[0, 0, 2], [1, 1, 2], [2, 0, 1], [0, 3, 1], [2, 2, 2], [1, 4, 1]].forEach(([c, y, n], i) => h.box(.28 + c * .43, .3 + y * .44, .38, n * .44 - .06, [GREEN, LIME, MID][i % 3], .05)); },
+  chart: h => { h.box(.2, .2, 3, 2.4, '#1b211d', .06); [.5, .8, .65, 1.1, 1.35, 1.7].forEach((v, i) => h.box(.45 + i * .44, 2.35 - v, .3, v, i === 5 ? LIME : DIM, .04)); },
+  talk: h => { h.box(.2, .2, 1.4, 2.4, GREEN, .06); [[.3, .4, .8], [.7, .85, .8], [.3, 1.3, 1], [.8, 1.75, .7]].forEach(([x, y, w], i) => h.box(x, y, w, .32, i % 2 ? LIME : W_, .12)); },
+  photos: h => { h.box(.2, .2, 3, 2.4, W_, .06); [[.25, .25, 1.4, 1.5, LIME], [1.75, .25, 1.4, .7, SOFT], [1.75, 1.05, .65, .7, GREEN], [2.5, 1.05, .65, .7, MID], [.25, 1.85, .9, .7, SOFT], [1.25, 1.85, 1.9, .7, '#024d24']].forEach(([x, y, a, b, c]) => h.box(x, y, a, b, c, .05)); },
+  work: h => { h.text('1기의', .35, .7, .44); h.text('첫 출시', .35, 1.23, .44); h.line(.35, 2.2, 1.6, 2.2, INK, .07); },
+  app: h => { h.text('우리 서비스', .3, .5, .4); h.box(.3, .9, 3, .85, W_, .12); h.box(.3, 1.9, 1.4, .6, '#024d24', .1); h.box(1.9, 1.9, 1.4, .6, W_, .1); },
+  // 세미나와 데모데이
+  demo: h => h.text('데모데이', .45, .83, .9),
+  slide: h => { h.text('검색이 느렸던 이유', .6, .85, .6, W_); [2.2, 1.7, .9, .5].forEach((v, i) => h.box(.7 + i, 3.6 - v, .68, v, i === 3 ? LIME : '#024d24', .06)); h.line(.6, 3.65, 4.6, 3.65, W_, .05); bars(h, [[[1.5, W_]], [[1.1, W_]]], 5.1, 1.7, .5, .2); },
+};
+const ROLES = ['기획', '디자인', '데이터', '서버', '화면', '테스트'];
+const pickFace = i => face(3.4, 2.8, h => {
+  if (i < 0) { h.text('내가 만든', .3, .55, .44); h.text('기능', .3, 1.08, .44); h.line(2.5, 1.6, 2.5, 2.4, INK, .12); h.line(2.1, 2, 2.9, 2, INK, .12); return; }
+  h.text(PICKS[i], .3, .55, .44); h.text('내 기능', .3, 2.4, .26, '#024d24');
+  if (i === 0) { h.box(.3, 1.05, 2.8, .75, '#fff', .16); h.ring(.72, 1.4, .16); h.line(.84, 1.52, .96, 1.64); h.text('간식', 1.2, 1.43, .3, INK, 500); }
+  if (i === 1) { for (let n = 0; n < 10; n++) h.box(.3 + n % 5 * .42, 1.05 + (n / 5 | 0) * .45, .33, .36, n === 3 ? INK : '#fff', .06); h.box(2.55, 1.15, .6, .6, INK, .14); h.line(2.85, 1.3, 2.85, 1.6, LIME); h.line(2.7, 1.45, 3, 1.45, LIME); }
+  if (i === 2) { h.box(.3, 1.05, 2.5, .8, '#fff', .18); h.text('답변이 왔어요', .52, 1.46, .28, INK, 500); h.box(2.62, .92, .36, .36, '#c4302b', .18); }
+}, LIME);
+
+/* ---------- 3D ---------- */
+async function start() {
+  const words = [...Object.values(faces), ...Object.values(art), pickFace, PICKS, ROLES].join(''); // 그림에 쓰는 글자만 먼저 받는다
+  await Promise.race([document.fonts.load(`700 40px ${F}`, words), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+  const canvas = document.getElementById('stage');
+  const gl = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  const world = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 200);
+  world.add(new THREE.HemisphereLight(0xffffff, 0xc4d6ca, 1.75));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+  sun.position.set(-7, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+  Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 45 });
+  world.add(sun);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: .2 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.add(floor);
+
+  const W = 10, D = 7.5;
+  const defs = [
+    ['logo', 0, 0, 3.2, .9, .4], ['menu', 3.4, 0, 6.6, .9, .4],
+    ['hero', 0, 1.1, 4.4, 2.6, .9, GREEN], ['side', 4.6, 1.1, 1.8, 2.6, .6], ['notice', 6.6, 1.1, 3.4, 2.6, .5],
+    ['cal', 0, 3.9, 3.2, 2.8, .7], ['partner', 3.4, 3.9, 3, 1.3, .5], ['suggest', 3.4, 5.4, 3, 1.3, .8],
+    ['f1', 0, 6.9, 6.4, .6, .3], ['f2', 6.6, 6.9, 3.4, .6, .3],
+    ['me', 6.6, 3.9, 3.4, 2.8, .8, LIME]];
+  const slabTop = (w, d, h, tx) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w - .16, d - .16), new THREE.MeshStandardMaterial({ map: tx, roughness: .65 }));
+    m.rotation.x = -Math.PI / 2; m.position.y = h / 2 + .004; m.receiveShadow = true; return m;
+  };
+  const slab = (w, d, h, color) => {
+    const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, .07), new THREE.MeshStandardMaterial({ color, roughness: .55 }));
+    m.castShadow = m.receiveShadow = true; return m;
+  };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const quat = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
+  const flat = quat(0, 0, 0), UP = quat(Math.PI / 2, 0, 0), X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
+  const onAxis = (axis, a) => new THREE.Quaternion().setFromAxisAngle(axis, a);
+  const pose = (p, q = flat, s = 1) => ({ p, q: q.clone(), s }); // 섞을 때 값이 바뀌므로 복사해서 준다
+
+  /* 조각 모양 */
+  const card = (w, d, h, draw, bg = '#ffffff') => { const m = slab(w, d, h, bg); m.add(slabTop(w, d, h, face(w, d, draw, bg))); return m; };
+  const front = (m, w, d, h, text, bg, ink) => { // 앞면에 이름 쓰기
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(w - .16, h - .14), new THREE.MeshStandardMaterial({ map: face(w, h, g => g.text(text, .3, h / 2 + .02, .4, ink), bg), roughness: .65 }));
+    f.position.z = d / 2 + .004; f.receiveShadow = true; m.add(f); return m;
+  };
+  const role = i => { const bg = i === 0 ? GREEN : '#ffffff', ink = i === 0 ? '#ffffff' : INK; return front(card(3.6, 2.8, .72, h => h.text(ROLES[i], .35, .6, .5, ink), bg), 3.6, 2.8, .72, ROLES[i], bg, ink); };
+  const solid = (geo, color, y) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: .55 })); m.position.y = y; m.castShadow = m.receiveShadow = true; return m; };
+  const human = color => new THREE.Group().add(solid(new THREE.CapsuleGeometry(.42, .42, 8, 24), color, .63), solid(new THREE.SphereGeometry(.34, 32, 24), color, 1.62));
+
+  const upright = (m, y, z = 0) => { m.quaternion.copy(UP); m.position.set(0, y, z); return m; };
+  const booth = (draw, w) => new THREE.Group().add(solid(new RoundedBoxGeometry(3.4, .9, 1.3, 4, .07), '#ffffff', .45), upright(card(w, 2.8, .2, art[draw]), 2.3, -.25)); // 탁자 위에 세운 시연 화면
+  const banner = () => { const g = new THREE.Group().add(upright(card(4.6, 1.6, .4, art.demo, LIME), 5.4)); for (const x of [-1.9, 1.9]) { const post = solid(new THREE.CylinderGeometry(.09, .09, 4.7, 16), INK, 2.35); post.position.x = x; g.add(post); } return g; };
+
+  /* 장면 묶음: 0 작업판, 1 한눈에 보기, 2 팀, 3 출시, 4 총학생회 서비스, 5 세미나, 6 데모데이. 조각마다 [모양, 자리] */
+  const setOf = [0, 1, 2, 3, 4, 4, 5, 6, 0];
+  const onBoard = (draw, x, z, w, d, h, bg) => [card(w, d, h, art[draw], bg), pose(V(x + w / 2 - W / 2, h / 2, z + d / 2 - D / 2))];
+  const stacked = i => [role(i), pose(V(0, .36 + i * .74, 0), quat(0, [.42, .7, .36, .62, .46, .74][i], 0))];
+  const hung = (draw, x, y, w, z = 0) => [card(w, 2.8, .3, art[draw]), pose(V(x, y, z), UP)];
+  const stand = (x, z, y = 0, s = 1, color = '#e6ebe8') => [human(color), pose(V(x, y, z), flat, s)];
+  const site = i => { const [key, x, z, w, d, h, color] = defs[i]; return [card(w, d, h, faces[key], color), null]; };
+  const bench = z => [slab(7.6, 1.1, .4, '#ffffff'), pose(V(-.4, .2, z))];
+  const feature = slab(3.4, 2.8, .8, LIME); feature.add(slabTop(3.4, 2.8, .8, pickFace(pick)));
+
+  const cast = [
+    [onBoard('code', 0, 0, 5.4, 3.4, .7, '#1b211d'), [role(0), pose(V(-3, .25, -3.4), quat(0, .1, 0), .68)], stacked(0), hung('map', -3.1, 6.7, 3.4), site(0), [card(7.6, 4.2, .5, art.slide, GREEN), pose(V(-1, 2.75, -3.4), UP)], [booth('map', 3.4), pose(V(-4.1, 0, .3), quat(0, .4, 0))]],
+    [onBoard('phone', 5.6, 0, 1.9, 3.5, .5), [role(1), pose(V(-3, .74, -3.4), quat(0, -.16, 0), .68)], stacked(1), hung('table', -.2, 6.7, 1.8), site(1), [slab(10.8, 3, .3, '#c9d0cc'), pose(V(.4, .15, -2.6))], [booth('photos', 3.4), pose(V(0, 0, -1))]],
+    [onBoard('deck', 7.7, 0, 2.3, 1.7, .6, GREEN), [role(4), pose(V(-3, 1.23, -3.4), quat(0, .22, 0), .68)], stacked(2), hung('chart', 2.7, 6.7, 3.4), site(2), [slab(1.2, .7, 1.3, '#ffffff'), pose(V(4.7, .95, -1.7), quat(0, -.25, 0))], [booth('chart', 3.4), pose(V(4.1, 0, .3), quat(0, -.4, 0))]],
+    [onBoard('memo', 7.7, 1.9, 1.1, 1.6, .25, '#d4f7dd'), [card(3.4, 2.6, .5, faces.notice), pose(V(3, .19, -3.7), flat, .75)], stacked(3), hung('talk', -3.9, 2.9, 1.8), site(3), bench(1.5), stand(-1.95, -.2, 0, .95, GREEN)],
+    [onBoard('check', 8.9, 1.9, 1.1, 1.6, .25), stand(4.7, 3, 0, .7, GREEN), stacked(4), hung('photos', -.9, 2.9, 3.4), site(4), bench(3.9), stand(2.15, -.9, 0, .95, GREEN)],
+    [onBoard('chat', 0, 3.6, 3.2, 3.1, .5), [card(7.6, 4.2, .5, art.slide, GREEN), pose(V(-3, 1, 2.5), UP, .44)], stacked(5), stand(-4.2, 3, -.2, .8), site(5), stand(-3.2, 1.5, .4), stand(6.2, 1.3, 0, .95, GREEN)],
+    [onBoard('board', 3.4, 3.6, 3, 3.1, .6), stand(-2.9, 4.1, 0, .7), stand(-2.5, 2.3), stand(-2.2, 2.2, -.2, .8), site(6), stand(.3, 1.5, .4), stand(-3.9, 3)],
+    [onBoard('keys', 0, 6.9, 4.6, .6, .35), stand(2.1, 4.1, 0, .7), stand(-.8, 3.7), stand(-0.1, 3, -.2, .8), site(7), stand(-2.2, 3.9, .4), stand(-2.4, 3.6, 0, .92)],
+    [onBoard('term', 4.8, 6.9, 3, .6, .35, '#1b211d'), stand(3.5, 4.4, 0, .7), stand(3, -1.6), stand(2, 2.2, -.2, .8), site(8), stand(.8, 3.9, .4), stand(.9, 2.5)],
+    [onBoard('strip', 8, 6.9, 2, .6, .35), [booth('chart', 3.4), pose(V(3, 0, 2.4), quat(0, -.12, 0), .72)], stand(3.7, .5), stand(4, 3, -.2, .8), site(9), stand(2.9, 3.9, .4), stand(3, 3.7, 0, .92)],
+    [[card(3.4, 2.8, .8, art.seat, LIME), null], [feature, pose(V(3.7, 1.7, -3.7), quat(.45, -.25, -.1), .55)], [front(card(3.6, 2.8, .6, art.app, LIME), 3.6, 2.8, .6, '우리 서비스', LIME, INK), pose(V(0, 4.78, 0), quat(0, .55, 0))], [card(3.4, 2.8, .4, art.work, LIME), pose(V(2.7, 2.9, .2), UP)], [feature, null], stand(4.9, -2.7, .3, 1.15, LIME), [banner(), pose(V(0, 0, -2.6))]]
+  ];
+  const blocks = defs.map(([key, x, z, w, d, h], i) => {
+    const m = new THREE.Group(), skins = cast[i].map(c => c[0]);
+    new Set(skins).forEach(k => { k.visible = false; m.add(k); }); world.add(m);
+    return { i, key, m, skins, put: cast[i].map(c => c[1]), home: V(x + w / 2 - W / 2, h / 2, z + d / 2 - D / 2), over: 0, hop: 0, spin: 0 };
+  });
+  const me = blocks[10];
+
+  // 서비스 아래층: 서버와 데이터
+  const server = slab(10.6, 8.1, .3, '#c9d0cc'), data = slab(10.6, 8.1, .3, '#323a36');
+  server.add(slabTop(10.6, 8.1, .3, face(10.6, 8.1, h => {
+    h.g.setLineDash([.16, .14]); h.g.strokeStyle = GREEN; h.g.lineWidth = .07; h.g.strokeRect(7.05, 4.35, 3.1, 2.5); h.g.setLineDash([]);
+    const n = [[1.8, 1.5], [5.2, 1.5], [8.4, 1.5], [1.8, 5.4], [4.9, 5.4]];
+    [[0, 1], [1, 2], [0, 3], [1, 4], [3, 4], [2, 4]].forEach(([a, b]) => h.line(...n[a], ...n[b], '#6b746f', .06));
+    ['공지', '행사', '회원', '제휴', '건의'].forEach((s, i) => { h.box(n[i][0] - .7, n[i][1] - .4, 1.4, .8, '#fff', .14); h.text(s, n[i][0] - .34, n[i][1] + .02, .36); });
+  }, '#dfe4e1')));
+  data.add(slabTop(10.6, 8.1, .3, face(10.6, 8.1, h => {
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) h.box(.6 + c * 1.95, .6 + r * .78, [1.7, 1.2, 1.5, .9, 1.4][(c + r) % 5], .36, r === 0 ? LIME : (c * 7 + r * 3) % 11 === 0 ? '#01b25b' : '#4d5550', .08);
+  }, '#202723')));
+  world.add(server, data);
+  const wiring = server.children[0].material.map, desk = face(10.6, 8.1, h => { h.g.setLineDash([.16, .14]); h.g.strokeStyle = GREEN; h.g.lineWidth = .07; h.g.strokeRect(7.05, 4.35, 3.1, 2.5); h.text('1기 자리', 7.95, 5.6, .36, GREEN); }, '#dfe4e1');
+
+  const home = b => pose(b.home.clone());
+  const above = (dx, y, dz, q) => pose(V(me.home.x + dx, y, me.home.z + dz), q);
+  function target(k, b, now) {
+    const mine = b === me, P = b.put[setOf[k]];
+    if (P) return pose(P.p.clone(), P.q, P.s);
+    if (k === 0) return above(narrow.matches ? -.3 : .9, 3.5, .7, quat(.3, -.28, -.1));
+    if (k === 8) return above(.7, 3.2, .7, quat(.35, -.25, -.08));
+    if (k === 4) return mine ? above(1, 6.4, 0, quat(.3, -.2, -.08)) : pose(b.home.clone().add(V(0, 2.9 + (b.i % 3) * .28, 0)));
+    return mine ? above(-.1, 2.9, .5, quat(.5, -.2, 0)) : home(b);
+  }
+  const SLOT = [0, 5, 8]; // 기능 블록을 빈자리에 끼울 수 있는 장면
+  // [좌우 각도, 높이 각도, 거리, 바라보는 점, 판 보임, 서버 높이, 데이터 높이, 바닥 높이]
+  const shots = [
+    [-.5, .84, 27, [0, .4, 0], 1, -.16, -.5, -.66],
+    [.1, .86, 25, [0, .3, .4], 0, -.3, -.7, 0],
+    [.6, .46, 20, [0, 2.7, 0], 0, -.3, -.7, 0],
+    [-.42, .14, 26, [0, 3.7, 0], 0, -.3, -.7, -.2],
+    [.62, .4, 31, [0, .5, 0], 1, -.3, -3.6, -3.8],
+    [-.3, .82, 24, [.9, .9, .4], 1, -.16, -.5, -.66],
+    [-.34, .34, 25, [.3, 2.2, 0], 0, -.3, -.7, 0],
+    [-.32, .3, 25, [0, 2.7, 0], 0, -.3, -.7, 0],
+    [.45, .9, 25, [0, .4, 0], 1, -.16, -.5, -.66]];
+
+  const LIFT = [0, .035, 0, 0, 0, 0, 0, 0, 0]; // 태블릿에서 장면마다 위아래로 옮기는 정도
+
+  /* 누르기와 가리키기 */
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(9, 9), look = { x: 0, y: 0 };
+  const hit = () => { ray.setFromCamera(ptr, cam); const r = ray.intersectObjects(blocks.map(b => b.skins.find(s => s.visible)).filter(Boolean))[0]; if (!r) return; let o = r.object; while (o.parent !== world) o = o.parent; return blocks.find(b => b.m === o); };
+  const aim = e => ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { aim(e); if (e.target !== canvas) ptr.set(9, 9); look.x = e.clientX / innerWidth - .5; look.y = e.clientY / innerHeight - .5; } }, { passive: true });
+  const groupOf = [0, 0, 0, 1, 3, 2, 2, 3, 3, 3, 1]; // 한눈에 보기에서 조각이 속한 활동
+  let held = 0, snap = 0, wave = -99;
+  canvas.addEventListener('click', e => {
+    aim(e); const b = hit(); if (e.pointerType === 'touch') ptr.set(9, 9);
+    if (!b) return;
+    const k = Math.round(ts);
+    if (k === 1) document.getElementById(['team', 'contribute', 'seminar', 'demoday'][groupOf[b.i]]).scrollIntoView();
+    else if (b === me && SLOT.includes(k)) held = held ? 0 : 1;
+    else b.hop = 1;
+  });
+  let dropAt = 0;
+  onPick = () => { held = 0; dropAt = performance.now() + (calm.matches ? 0 : 750); me.next = pickFace(pick); me.spin = calm.matches ? 0 : 1; if (calm.matches) swap(); };
+  const swap = () => { const mat = feature.children[0].material; mat.map.dispose(); mat.map = me.next; mat.needsUpdate = true; me.next = null; };
+
+  // 세로 화면에서 글 위에 남는 자리 [가운데, 높이]. 글 길이가 바뀌면 다시 잰다
+  let room = [];
+  const measure = () => { room = copies.map((c, i) => { const pin = c.parentElement, top = actOf[i] < 0 ? 72 : 116, end = pin.offsetHeight - parseFloat(getComputedStyle(pin).paddingBottom) - c.offsetHeight - 8; return [(top + end) / 2 / innerHeight, Math.max(.12, (end - top) / innerHeight)]; }); };
+  function resize() { gl.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; measure(); }
+  const watch = new ResizeObserver(measure); copies.forEach(c => watch.observe(c));
+  addEventListener('resize', resize); resize();
+
+  const tags = $$('.tag'), tagAt = [V(-3, 0, -1.3), V(3, 0, -1.3), V(-3, 0, 5.4), V(3, 0, 5.8), V(-5.3, 3.3, 4.2), V(-5.3, -.1, 4.2), V(-5.3, -3.4, 4.2)], v = V(0, 0, 0);
+  let ts = t, last = performance.now() / 1000, born = last, seated = false, az = 0, el = 0;
+
+  // ponytail: 화면이 보이는 동안 계속 그린다. 배터리가 문제 되면 변화가 있을 때만 그리도록 바꾼다
+  function frame(ms) {
+    const now = ms / 1000, dt = Math.min(.05, now - last); last = now;
+    const ease = n => calm.matches ? 1 : 1 - Math.exp(-dt * n);
+    ts = calm.matches ? Math.round(t) : mix(ts, t, ease(7));
+    const a = Math.min(Math.floor(ts + 1e-4), scenes.length - 1), b = Math.min(a + 1, scenes.length - 1), f = clamp(ts - a), k = Math.round(ts);
+
+    if (dropAt && ms > dropAt) { dropAt = 0; held = 1; }
+    if (!SLOT.includes(k)) held = 0;
+    server.children[0].material.map = ts < 2 || ts > 7 ? desk : wiring;
+    snap = mix(snap, held, ease(9));
+    const inSlot = snap > .96;
+    if (inSlot && !seated && !calm.matches) wave = now;
+    if (inSlot || snap < .5) seated = inSlot;
+
+    const over = hit();
+    canvas.style.cursor = over ? 'pointer' : '';
+    const intro = calm.matches ? 9 : now - born;
+
+    for (const o of blocks) {
+      const g = smooth(clamp(f * 1.35 - o.i / 10 * .35));
+      const A = target(a, o, now), B = target(b, o, now);
+      if (o === me) for (const [P, n] of [[A, a], [B, b]]) if (SLOT.includes(n)) { P.p.lerp(o.home, snap); P.q.slerp(flat, snap); }
+      const from = o.skins[setOf[a]], to = o.skins[setOf[b]], flip = from !== to, now_ = g < .5 ? from : to;
+      for (const s of o.skins) s.visible = s === now_;
+      A.p.lerp(B.p, g); A.q.slerp(B.q, g);
+      A.p.y += Math.sin(g * Math.PI) * (a === 4 ? 0 : 1.4);
+      const risen = k === 1 && (lit >= 0 ? groupOf[o.i] === lit : over && groupOf[o.i] === groupOf[over.i]);
+      o.over = mix(o.over, risen ? 2.4 : o === over ? 1 : 0, ease(12));
+      o.hop = Math.max(0, o.hop - dt * 1.4);
+      const hop = Math.sin((1 - o.hop) * Math.PI) * (o.hop > 0 ? 1.6 : 0);
+      const w = now - wave - o.home.distanceTo(me.home) * .07;
+      const ripple = o !== me && w > 0 && w < 2 && SLOT.includes(k) ? Math.exp(-3.2 * w) * Math.sin(w * 10) * .7 : 0;
+      const drop = Math.pow(1 - clamp((intro - .1 - o.i * .06) / .8), 3) * 9;
+      o.m.position.copy(A.p); o.m.position.y += o.over * .28 + hop + ripple + drop;
+      o.m.quaternion.copy(A.q);
+      if (flip) o.m.quaternion.multiply(onAxis(X, g * Math.PI * 2)); // 뒤집혀 바닥이 보일 때 다음 조각으로 바뀐다
+      if (o.hop > 0) o.m.quaternion.multiply(onAxis(Y, smooth(1 - o.hop) * Math.PI * 2));
+      if (o.spin > 0) { o.spin = Math.max(0, o.spin - dt * 1.8); if (o.spin < .5 && o.next) swap(); o.m.quaternion.multiply(onAxis(Z, smooth(1 - o.spin) * Math.PI * 2)); }
+      o.m.scale.setScalar(mix(A.s, B.s, g) * (flip ? 1 - .6 * Math.sin(g * Math.PI) ** 2 : 1));
+    }
+
+    const e = smooth(f), S = shots[a], E = shots[b], at = n => mix(S[n], E[n], e);
+    const plate = at(4);
+    for (const [m, n] of [[server, 5], [data, 6]]) { m.position.y = at(n) - (1 - plate) * 1.5; m.scale.setScalar(Math.max(plate, .001)); m.visible = plate > .02; }
+    floor.position.y = at(7); floor.material.opacity = mix(document.body.dataset.look === 'dark' ? .5 : .2, .2, plate);
+
+    const small = narrow.matches, low = innerHeight <= 480, quiet = calm.matches ? 0 : 1;
+    az = mix(az, at(0) + look.x * .22 * quiet, ease(10)); el = mix(el, at(1) + look.y * .12 * quiet, ease(10));
+    const portrait = clamp((1.78 - cam.aspect) / .5), side = clamp((cam.aspect - .7) / .5), // 0이면 글 위에, 1이면 글 옆에 놓는다
+      spot = n => mix(room[a][n], room[b][n], e), r = at(2) * (small ? (low ? 1.25 : 1.95) * mix(Math.max(1, .38 / spot(1)), 1, side) : 1 + portrait * .5);
+    const c = [0, 1, 2].map(n => mix(S[3][n], E[3][n], e));
+    cam.position.set(c[0] + Math.sin(az) * Math.cos(el) * r, c[1] + Math.sin(el) * r, c[2] + Math.cos(az) * Math.cos(el) * r);
+    cam.lookAt(...c);
+    cam.setViewOffset(innerWidth, innerHeight, small ? -innerWidth * .2 * side : -innerWidth * .19, small ? innerHeight * mix(.5 - spot(0), low ? -.04 : .2 + mix(LIFT[a], LIFT[b], e), side) : -20, innerWidth, innerHeight);
+    cam.updateMatrixWorld();
+
+    tags.forEach((el, n) => {
+      v.copy(tagAt[n]).project(cam);
+      el.style.transform = `translate(${Math.max(44, (v.x + 1) / 2 * innerWidth)}px,${(1 - v.y) / 2 * innerHeight}px) translate(-50%,-50%)`;
+      el.style.opacity = Math.abs(ts - (n < 4 ? 1 : 4)) < .25 ? 1 : 0;
+    });
+    gl.render(world, cam);
+  }
+  gl.setAnimationLoop(frame);
+}
+// 3D를 못 쓰는 기기에서도 글과 고르기는 그대로 보인다
+start().catch(err => console.warn('3D 장면을 켜지 못했습니다.', err));
+</script>
+</body>
+</html>

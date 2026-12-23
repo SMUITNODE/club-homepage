@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 토큰 미리보기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-sans);color:var(--text);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding-inline:var(--gutter)}
+section{padding-block:var(--space-8)}
+section+section{border-top:1px solid var(--line)}
+h1{font-size:var(--text-display);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}
+h2{font-size:var(--text-h2);line-height:var(--leading-heading);margin-bottom:var(--space-2)}
+h3{font-size:var(--text-h3);line-height:var(--leading-heading)}
+code{font-family:var(--font-mono);font-size:var(--text-small)}
+.note{color:var(--text-sub);max-width:60ch;margin-bottom:var(--space-6)}
+ul{list-style:none;padding:0}
+
+.brand{display:grid;grid-template-columns:2fr 1fr}
+.brand>div{padding:var(--space-8) var(--gutter);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-7);background:var(--brand);color:var(--on-brand)}
+.brand{container-type:inline-size}
+.brand>div:first-child{padding-left:max(var(--gutter),calc((100cqw - var(--container))/2))}
+.brand p{font-size:var(--text-lead)}
+.brand b{display:block;font-size:var(--text-h2);line-height:var(--leading-heading)}
+
+.clubs{display:grid;grid-template-columns:repeat(10,1fr);gap:var(--space-2)}
+.clubs i{display:block;height:96px;border-radius:var(--radius-sm);background:var(--c);margin-bottom:var(--space-2)}
+.clubs li{font-size:var(--text-small);line-height:1.4;color:var(--text-sub)}
+.clubs .us{color:var(--brand-text);font-weight:var(--weight-bold)}
+.clubs .us i{height:128px;margin-top:-32px}
+.clubs{padding-top:var(--space-6)}
+
+.ramp{display:grid;grid-template-columns:repeat(var(--n),1fr);margin-bottom:var(--space-5)}
+.ramp li{height:96px;padding:var(--space-2);display:flex;flex-direction:column;justify-content:flex-end;font:12px/1.4 var(--font-mono)}
+.ramp li:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.ramp li:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.theme{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6);display:grid;gap:var(--space-5);align-content:start}
+.theme p{color:var(--text-sub)}
+.theme small{font-size:var(--text-small);color:var(--text-muted)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.btn{font:var(--weight-medium) var(--text-body)/1 var(--font-sans);height:48px;padding-inline:20px;border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;transition:background-color var(--duration-fast) var(--ease),transform var(--duration-fast) var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--brand);color:var(--on-brand)}.btn.p:hover{background:var(--brand-hover)}
+.btn.s{background:var(--bg);color:var(--text);border-color:var(--control-line)}.btn.s:hover{background:var(--surface)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+label{display:grid;gap:var(--space-2);font-size:var(--text-small);font-weight:var(--weight-medium)}
+input{font:inherit;font-size:var(--text-body);font-weight:var(--weight-regular);height:48px;width:100%;padding-inline:var(--space-4);color:var(--text);background:var(--bg);border:1px solid var(--control-line);border-radius:var(--radius-md)}
+input[aria-invalid]{border-color:var(--danger)}
+.err{margin-top:var(--space-2);font-size:var(--text-small);color:var(--danger)!important}
+table{width:100%;border-collapse:collapse;font-size:var(--text-small)}
+th,td{text-align:left;font-weight:var(--weight-regular);padding:var(--space-2) 0;border-top:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+.type li{display:grid;grid-template-columns:180px 1fr;gap:var(--space-5);align-items:baseline;padding-block:var(--space-4);border-top:1px solid var(--line)}
+.type code,.scale code{color:var(--text-muted)}
+.scale li{display:grid;grid-template-columns:180px 1fr;gap:var(--space-5);align-items:center;padding-block:var(--space-1)}
+.scale i{display:block;height:16px;background:var(--brand);width:var(--w)}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:var(--space-8)}
+.motion{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+.motion button{text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-5);cursor:pointer}
+.motion i{display:block;width:24px;height:24px;border-radius:var(--radius-sm);background:var(--brand);margin-bottom:var(--space-4);transition:transform var(--d) var(--ease)}
+.motion button[aria-pressed=true] i{transform:translateX(96px)}
+.motion span{display:block;color:var(--text-sub);font-size:var(--text-small)}
+.radii{display:flex;flex-wrap:wrap;gap:var(--space-5);margin-top:var(--space-5)}
+.radii i{display:block;width:96px;height:96px;background:var(--brand-soft);border:1px solid var(--brand);margin-bottom:var(--space-2)}
+
+@media(max-width:760px){
+  .brand,.themes,.cols,.motion{grid-template-columns:1fr}
+  .brand>div{min-height:240px;padding-block:var(--space-7)}
+  .clubs{grid-template-columns:repeat(5,1fr);padding-top:0}
+  .clubs i{height:64px}.clubs .us i{height:64px;margin-top:0}
+  .ramp{grid-template-columns:1fr}
+  .ramp li{height:40px;flex-direction:row;justify-content:space-between;align-items:center;padding-inline:var(--space-3)}
+  .ramp li:first-child{border-radius:var(--radius-md) var(--radius-md) 0 0}
+  .ramp li:last-child{border-radius:0 0 var(--radius-md) var(--radius-md)}
+  .theme{padding:var(--space-5)}
+  .type li{grid-template-columns:1fr;gap:var(--space-1)}
+  .scale li{grid-template-columns:100px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div>
+    <h1>대표색과 디자인 토큰</h1>
+    <p><b>대표색 #008542</b>밝은 화면의 버튼, 링크, 로고</p>
+  </div>
+  <div data-theme="dark">
+    <span></span>
+    <p><b>#6BE592</b>어두운 화면에서 쓰는 대표색</p>
+  </div>
+</header>
+
+<main class="wrap">
+<section>
+  <h2>다른 동아리와 겹치지 않는 자리</h2>
+  <p class="note">각 사이트 첫 화면에서 눈에 띄는 색을 대략 옮긴 것으로, 공식 색상값은 아닙니다. 매쉬업은 첫 화면이 검정이라 뺐습니다.</p>
+  <ul class="clubs">
+    <li><i style="--c:#f5254e"></i>프로그라피</li>
+    <li><i style="--c:#ff6a13"></i>멋사 대학</li>
+    <li><i style="--c:#f39a1e"></i>코테이토</li>
+    <li class="us"><i style="--c:var(--brand)"></i>우리 동아리</li>
+    <li><i style="--c:#b0fce8"></i>SOPT</li>
+    <li><i style="--c:#0fd3f5"></i>DND</li>
+    <li><i style="--c:#78d0ff"></i>SIPE</li>
+    <li><i style="--c:#004bfe"></i>큐시즘</li>
+    <li><i style="--c:#1746b8"></i>디프만</li>
+    <li><i style="--c:#6d5bd8"></i>넥스터즈</li>
+  </ul>
+</section>
+
+<section>
+  <h2>색 단계</h2>
+  <p class="note">회색에도 초록을 아주 조금 섞어 대표색 옆에서 어색하지 않게 했습니다.</p>
+  <ul class="ramp" data-ramp="green"></ul>
+  <ul class="ramp" data-ramp="gray"></ul>
+</section>
+
+<section>
+  <h2>역할별 색</h2>
+  <p class="note">기본은 밝은 화면이고, 어두운 화면은 강조할 섹션에만 씁니다. 표의 숫자는 글자와 배경의 명도 대비이며 4.5 이상이면 읽기에 충분합니다.</p>
+  <div class="themes">
+    <div class="theme" data-theme="light"></div>
+    <div class="theme" data-theme="dark"></div>
+  </div>
+</section>
+
+<section>
+  <h2>글자</h2>
+  <p class="note">Pretendard 한 가지로 통일하고, 굵기는 400, 500, 700만 씁니다.</p>
+  <ul class="type">
+    <li><code>--text-display</code><span style="font-size:var(--text-display);font-weight:700;line-height:var(--leading-tight);letter-spacing:var(--tracking-tight)">운영하며 배우는 개발</span></li>
+    <li><code>--text-h1</code><span style="font-size:var(--text-h1);font-weight:700;line-height:var(--leading-tight);letter-spacing:var(--tracking-tight)">완성작은 포트폴리오 사이트에 전시</span></li>
+    <li><code>--text-h2</code><span style="font-size:var(--text-h2);font-weight:700;line-height:var(--leading-heading)">정기 개발 세미나</span></li>
+    <li><code>--text-h3</code><span style="font-size:var(--text-h3);font-weight:700;line-height:var(--leading-heading)">총학생회 홈페이지 개발과 유지보수</span></li>
+    <li><code>--text-lead</code><span style="font-size:var(--text-lead)">실제로 운영 중인 서비스를 함께 뜯어보고, 작은 기획안을 직접 개발합니다.</span></li>
+    <li><code>--text-body</code><span>팀을 이뤄 프로젝트를 진행하고, 완성한 결과물은 포트폴리오 사이트에 전시합니다.</span></li>
+    <li><code>--text-small</code><span style="font-size:var(--text-small);color:var(--text-muted)">날짜, 분류, 보조 설명</span></li>
+  </ul>
+</section>
+
+<section class="cols">
+  <div>
+    <h2>간격</h2>
+    <ul class="scale" id="space"></ul>
+  </div>
+  <div>
+    <h2>모서리</h2>
+    <div class="radii">
+      <div><i style="border-radius:var(--radius-sm)"></i><code>sm 6</code></div>
+      <div><i style="border-radius:var(--radius-md)"></i><code>md 10</code></div>
+      <div><i style="border-radius:var(--radius-lg)"></i><code>lg 16</code></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>움직임</h2>
+  <p class="note">카드를 누르면 속도를 볼 수 있습니다. 기기에서 동작 줄이기를 켠 사람에게는 움직이지 않습니다.</p>
+  <div class="motion">
+    <button aria-pressed="false" style="--d:var(--duration-fast)"><i></i>빠름 150ms<span>호버, 누름</span></button>
+    <button aria-pressed="false" style="--d:var(--duration-base)"><i></i>보통 240ms<span>메뉴, 펼침</span></button>
+    <button aria-pressed="false" style="--d:var(--duration-slow)"><i></i>느림 480ms<span>스크롤 등장</span></button>
+  </div>
+</section>
+</main>
+
+<script>
+const css = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
+const lum = hex => { const c = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255).map(v => v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+const contrast = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+const root = document.documentElement;
+
+for (const ul of document.querySelectorAll('[data-ramp]')) {
+  const steps = ul.dataset.ramp === 'gray' ? [0,50,100,200,300,400,500,600,700,800,900,950] : [50,100,200,300,400,500,600,700,800,900,950];
+  ul.style.setProperty('--n', steps.length);
+  ul.innerHTML = steps.map(s => { const c = css(root, `--${ul.dataset.ramp}-${s}`);
+    const fg = contrast(c,'#ffffff') >= 4.5 ? '#ffffff' : '#0a0f0c';
+    return `<li style="background:${c};color:${fg}"><span>${s}</span><span>${c}</span></li>`; }).join('');
+}
+
+const pairs = [['본문','--text','--bg'],['보조 글','--text-sub','--bg'],['흐린 글','--text-muted','--surface'],['버튼 글','--on-brand','--brand'],['버튼 글(호버)','--on-brand','--brand-hover'],['강조 글','--brand-text','--bg'],['연한 초록 위 글','--brand-text','--brand-soft'],['오류','--danger','--bg']];
+for (const el of document.querySelectorAll('.theme')) {
+  const id = 'f-' + el.dataset.theme;
+  el.innerHTML = `
+    <div><h3>총학생회 홈페이지</h3><p>41대 총학생회 채움과 함께 개발하고 유지보수합니다.</p><small>협업 프로젝트</small></div>
+    <div class="row"><button class="btn p">활동 보기</button><button class="btn s">동아리 소개</button></div>
+    <div><label for="${id}">이름<input id="${id}" autocomplete="off" aria-invalid="true" aria-describedby="${id}-e"></label><p class="err" id="${id}-e">이름을 입력해 주세요.</p></div>
+    <table><tbody>${pairs.map(([n,f,b]) => { const r = contrast(css(el,f),css(el,b)); console.assert(r>=4.5, el.dataset.theme, n, r); return `<tr><th scope="row">${n}</th><td>${r.toFixed(1)}${r<4.5?' 부족':''}</td></tr>`; }).join('')}</tbody></table>`;
+}
+
+for (const b of document.querySelectorAll('.motion button')) b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+
+document.getElementById('space').innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n => `<li><code>--space-${n} ${css(root,'--space-'+n)}</code><i style="--w:var(--space-${n})"></i></li>`).join('');
+</script>
+</body>
+</html>

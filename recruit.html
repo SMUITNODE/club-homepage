@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[동아리 이름] 리쿠르팅</title>
+<meta name="description" content="선문대학교 개발 학술 동아리 1기 지원">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable}
+body{font:var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-sans);color:var(--text);background:var(--green-600);word-break:keep-all;overflow-wrap:anywhere}
+body>header,main{max-width:calc(1280px + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+body>header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);color:#fff}
+nav{display:flex;gap:var(--space-5);font-weight:var(--weight-medium)}
+header a{color:inherit;text-decoration:none;white-space:nowrap;padding-block:var(--space-2)}
+nav a:hover,[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+header :focus-visible{outline-color:#fff;outline-offset:4px;border-radius:var(--radius-sm)}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--space-4);top:var(--space-4);z-index:9;background:#fff;color:var(--text);padding:var(--space-3)}
+
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-8);align-items:start;padding-block:var(--space-7) var(--space-9)}
+.side{position:sticky;top:var(--space-6);color:#fff}
+h1{font-size:var(--text-h1);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}
+dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-5);margin-top:var(--space-5)}
+dt{font-weight:var(--weight-bold)}dd{margin:0}
+
+form,.done{background:#fff;border-radius:var(--radius-lg);padding:var(--space-7)}
+.notice{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--green-100);color:var(--green-800);font-size:var(--text-small)}
+fieldset{border:0;padding:0;min-width:0;margin-top:var(--space-7)}
+legend{padding:0;font-size:var(--text-h3);font-weight:var(--weight-bold);line-height:var(--leading-heading)}
+.hint{color:var(--text-sub);font-size:var(--text-small);margin-top:var(--space-1)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--space-4)}
+.field{margin-top:var(--space-5)}
+.field>label{display:block;font-weight:var(--weight-medium)}
+.field>label i{font-style:normal;font-weight:var(--weight-regular);color:var(--text-sub);font-size:var(--text-small)}
+input:not([type=checkbox],[type=radio]),textarea{display:block;width:100%;margin-top:var(--space-2);padding:0 var(--space-4);height:48px;border:1px solid var(--control-line);border-radius:var(--radius-md);background:#fff;color:inherit;font:inherit}
+textarea{height:168px;padding-block:var(--space-3);resize:vertical}
+[aria-invalid=true]{border-color:var(--danger)!important}
+.foot{display:flex;justify-content:space-between;gap:var(--space-4);font-size:var(--text-small);line-height:1.5}
+.err{color:var(--danger);margin-top:var(--space-1);font-size:var(--text-small);line-height:1.5}
+.count{color:var(--text-sub);margin:var(--space-1) 0 0 auto;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.chips label{position:relative;display:flex;align-items:center;height:44px;padding-inline:var(--space-4);border:1px solid var(--control-line);border-radius:var(--radius-md);font-weight:var(--weight-medium);cursor:pointer;transition:background-color var(--duration-fast) var(--ease)}
+.chips input{position:absolute;opacity:0}
+.chips label:hover{background:var(--gray-100)}
+.chips label:has(:checked){background:var(--green-700);border-color:var(--green-700);color:#fff}
+.chips label:has(:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+.field>.agree{display:flex;gap:var(--space-3);align-items:flex-start;margin-top:var(--space-4);cursor:pointer}
+.agree input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--brand)}
+.btn{font:var(--weight-medium) var(--text-body)/1 var(--font-sans);height:52px;margin-top:var(--space-6);padding-inline:var(--space-5);border:0;border-radius:var(--radius-md);background:var(--brand);color:var(--on-brand);cursor:pointer;transition:background-color var(--duration-fast) var(--ease),transform var(--duration-fast) var(--ease)}
+.btn:hover{background:var(--brand-hover)}.btn:active{transform:scale(.98)}
+.done h2{font-size:var(--text-h2);line-height:var(--leading-heading)}
+.done p{margin-top:var(--space-3)}
+
+@media (max-width:960px){
+  main{grid-template-columns:minmax(0,1fr);gap:var(--space-7);padding-block:var(--space-5) var(--space-8)}
+  .side{position:static}
+}
+@media (max-width:600px){
+  nav{gap:var(--space-4)}
+  form,.done{padding:var(--space-5) var(--space-4)}
+  .pair{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header><a href="index.html"><b>[동아리 이름]</b></a><nav aria-label="주 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html" aria-current="page">리쿠르팅</a></nav></header>
+<main id="main">
+  <div class="side">
+    <h1>1기 지원서</h1>
+    <dl><dt>모집 기간</dt><dd>[시작일] ~ [마감일]</dd><dt>지원 자격</dt><dd>[지원 자격]</dd><dt>결과 안내</dt><dd>[안내일]</dd></dl>
+  </div>
+
+  <form method="post" novalidate>
+    <p class="notice">지금은 시안입니다. 제출해도 내용이 저장되거나 전송되지 않습니다.</p>
+    <fieldset style="margin-top:var(--space-6)"><legend>기본 정보</legend>
+      <div class="pair">
+        <div class="field"><label for="name">이름</label><input id="name" name="name" autocomplete="name" maxlength="30" required data-msg="이름을 적어 주세요."></div>
+        <div class="field"><label for="major">학과</label><input id="major" name="major" maxlength="40" required data-msg="학과를 적어 주세요."></div>
+        <div class="field"><label for="sid">학번</label><input id="sid" name="sid" inputmode="numeric" pattern="[0-9]+" maxlength="12" required data-msg="학번을 숫자로만 적어 주세요."></div>
+        <div class="field"><label for="tel">연락처</label><input id="tel" name="tel" type="tel" autocomplete="tel" pattern="0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}" placeholder="010-0000-0000" required data-msg="연락처를 010-0000-0000처럼 적어 주세요."></div>
+      </div>
+      <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="email" required data-msg="이메일 주소를 다시 확인해 주세요."></div>
+    </fieldset>
+    <fieldset data-need="관심 있는 분야를 하나 이상 골라 주세요."><legend>관심 분야</legend><p class="hint">여러 개를 고를 수 있습니다.</p>
+      <div class="chips"><label><input type="checkbox" name="part" value="기획">기획</label><label><input type="checkbox" name="part" value="디자인">디자인</label><label><input type="checkbox" name="part" value="화면 개발">화면 개발</label><label><input type="checkbox" name="part" value="서버 개발">서버 개발</label><label><input type="checkbox" name="part" value="미정">아직 정하지 못했어요</label></div>
+    </fieldset>
+    <fieldset data-need="해 보고 싶은 활동을 하나 이상 골라 주세요."><legend>해 보고 싶은 활동</legend><p class="hint">여러 개를 고를 수 있습니다.</p>
+      <div class="chips"><label><input type="checkbox" name="act" value="팀 프로젝트">팀 프로젝트</label><label><input type="checkbox" name="act" value="실서비스 기여">실서비스 기여</label><label><input type="checkbox" name="act" value="정기 세미나">정기 세미나</label><label><input type="checkbox" name="act" value="데모데이">데모데이</label><label><input type="checkbox" name="act" value="직접 입력" id="etc">직접 입력</label></div>
+      <div class="field" hidden><label for="actEtc">하고 싶은 활동</label><input id="actEtc" name="actEtc" maxlength="50" disabled required data-msg="하고 싶은 활동을 적어 주세요."></div>
+    </fieldset>
+    <fieldset data-need="희망 활동 기간을 골라 주세요."><legend>희망 활동 기간</legend>
+      <div class="chips"><label><input type="radio" name="term" value="1학기">1학기</label><label><input type="radio" name="term" value="1년">1년</label></div>
+    </fieldset>
+    <fieldset><legend>지원 내용</legend>
+      <div class="field"><label for="idea">만들어 보고 싶은 것</label><textarea id="idea" name="idea" maxlength="500" required placeholder="예: 학교 주변 식당의 오늘 메뉴를 한곳에서 보는 서비스를 만들어 보고 싶습니다. 점심마다 식당별로 따로 찾아보는 게 번거로웠습니다." data-msg="만들어 보고 싶은 것을 적어 주세요."></textarea></div>
+      <div class="field"><label for="github">깃허브 주소 <i>선택</i></label><input id="github" name="github" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="200" pattern="(https?://)?(www\.)?github\.com/[A-Za-z0-9\-]+(/.*)?" placeholder="github.com/아이디" data-msg="깃허브 주소를 github.com/아이디처럼 적어 주세요."></div>
+    </fieldset>
+    <fieldset><legend>개인정보 수집과 이용</legend>
+      <p class="hint">이름, 학과, 학번, 연락처, 이메일과 지원서에 적은 내용을 1기 선발과 결과 안내, 합격자의 동아리 활동 운영에만 씁니다. 불합격자의 정보는 결과 발표 후 30일이 지나면, 합격자의 정보는 활동이 끝나면 지체 없이 삭제합니다.</p>
+      <div class="field" style="margin:0"><label class="agree" for="agree"><input id="agree" name="agree" type="checkbox" required data-msg="동의해야 지원할 수 있습니다."><span>개인정보 수집과 이용에 동의합니다</span></label></div>
+    </fieldset>
+    <button class="btn">지원서 제출</button>
+  </form>
+
+  <section class="done" tabindex="-1" hidden>
+    <h2>작성을 마쳤습니다</h2>
+    <p><b>아직 접수된 것은 아닙니다.</b> 지금은 시안이라 적은 내용이 어디에도 저장되거나 전송되지 않았습니다.</p>
+    <button class="btn" type="button">지원서로 돌아가기</button>
+  </section>
+</main>
+
+<script>
+const form = document.querySelector('form'), done = document.querySelector('.done');
+const fields = [...form.querySelectorAll('[data-msg]')], groups = [...form.querySelectorAll('[data-need]')];
+const picked = g => !!g.querySelector(':checked');
+const good = el => el.disabled || el.checkValidity() && (el.type === 'checkbox' || !el.required || !!el.value.trim()); // 빈칸만 적은 것도 거른다
+
+// 오류 문구 자리와 글자 수를 미리 붙인다
+for (const el of [...fields, ...groups]) {
+  const p = document.createElement('p'); p.className = 'err'; p.hidden = true; p.id = 'err-' + (el.id || el.querySelector('input').name);
+  (el.dataset.need ? el : el.closest('.field')).append(p); el.err = p; el.setAttribute('aria-describedby', p.id);
+}
+for (const t of form.querySelectorAll('textarea')) {
+  const foot = document.createElement('div'); foot.className = 'foot'; if (t.err) foot.append(t.err);
+  t.count = document.createElement('p'); t.count.className = 'count'; foot.append(t.count); t.after(foot);
+}
+function check(el) {
+  const ok = el.dataset.need ? picked(el) : good(el);
+  el.err.textContent = ok ? '' : el.dataset.need || el.dataset.msg; el.err.hidden = ok;
+  if (!el.dataset.need) el.setAttribute('aria-invalid', !ok);
+  return ok;
+}
+function draw() {
+  for (const t of form.querySelectorAll('textarea')) t.count.textContent = `${t.value.length} / 500자`;
+}
+form.addEventListener('input', e => {
+  const el = e.target.err ? e.target : e.target.closest('[data-need]') || e.target;
+  if (el.err && !el.err.hidden) check(el); // 이미 틀렸다고 알린 칸만 바로 다시 본다
+  draw();
+});
+form.addEventListener('focusout', e => { if (e.target.dataset.msg && e.target.type !== 'checkbox' && e.target.value) check(e.target); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll('[data-msg],[data-need]')].filter(el => !check(el));
+  if (bad.length) { (bad[0].dataset.need ? bad[0].querySelector('input') : bad[0]).focus(); return; }
+  // 시안: 여기서 서버로 보낸다. 접수가 확인된 뒤에만 완료 화면을 보여 준다
+  show(true);
+});
+const etc = document.getElementById('etc'), actEtc = document.getElementById('actEtc');
+function toggleEtc() { actEtc.disabled = actEtc.parentElement.hidden = !etc.checked; } // 끄면 적은 내용은 남기고 제출에서만 뺀다
+etc.addEventListener('change', () => { toggleEtc(); if (etc.checked) actEtc.focus(); });
+addEventListener('pageshow', toggleEtc); // 뒤로 가기로 선택이 되살아난 경우
+function show(finished) {
+  form.hidden = finished; done.hidden = !finished;
+  scrollTo(0, 0); if (finished) done.focus({ preventScroll: true });
+}
+done.querySelector('button').onclick = () => show(false);
+draw();
+</script>
+</body>
+</html>
