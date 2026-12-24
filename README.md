@@ -4,21 +4,25 @@
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 소개. 스크롤에 따라 바뀌는 3D 장면 (Three.js) |
-| `activity.html` | 활동. 개발 블로그, 세미나 영상, 사진. 지금 내용은 모두 예시 |
-| `recruit.html` | 1기 지원 폼. **아직 저장되거나 전송되지 않음** |
-| `tokens.css` | 색, 글자, 간격 등 디자인 토큰 |
-| `tokens-preview.html` | 디자인 토큰 미리보기 |
+| `frontend/index.html` | 소개. 스크롤에 따라 바뀌는 3D 장면 (Three.js) |
+| `frontend/activity.html` | 활동. 개발 블로그, 세미나 영상, 사진. 지금 내용은 모두 예시 |
+| `frontend/recruit.html` | 1기 지원 폼. 공개 사이트에서는 제출을 막아 두었고, 개발용에서도 아직 저장되지 않음 |
+| `frontend/tokens.css` | 색, 글자, 간격 등 디자인 토큰 |
+| `frontend/tokens-preview.html` | 디자인 토큰 미리보기 |
 
 ## 실행
 
-빌드 과정이 없습니다. 이 폴더에서 서버를 켜고 http://localhost:4173 을 엽니다.
+빌드 과정이 없습니다. 저장소 폴더에서 서버를 켜고 http://localhost:4173 을 엽니다.
 
 ```
-python -m http.server 4173
+python -m http.server 4173 --directory frontend
 ```
 
 글꼴(Pretendard)과 Three.js는 CDN에서 받으므로 인터넷 연결이 필요합니다.
+
+## 배포
+
+`main`에 올리면 `frontend/` 폴더만 https://sunmoonunivdev.github.io/club-homepage/ 에 배포됩니다. 백엔드는 정해지면 `backend/`에 추가합니다. 비밀번호와 키는 `.env`에 두고 저장소에 올리지 않습니다.
 
 ## 남은 일
 

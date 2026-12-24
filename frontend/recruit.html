@@ -52,6 +52,7 @@ textarea{height:168px;padding-block:var(--space-3);resize:vertical}
 .agree input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--brand)}
 .btn{font:var(--weight-medium) var(--text-body)/1 var(--font-sans);height:52px;margin-top:var(--space-6);padding-inline:var(--space-5);border:0;border-radius:var(--radius-md);background:var(--brand);color:var(--on-brand);cursor:pointer;transition:background-color var(--duration-fast) var(--ease),transform var(--duration-fast) var(--ease)}
 .btn:hover{background:var(--brand-hover)}.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--gray-100);color:var(--gray-600);cursor:not-allowed;transform:none}
 .done h2{font-size:var(--text-h2);line-height:var(--leading-heading)}
 .done p{margin-top:var(--space-3)}
 
@@ -77,7 +78,7 @@ textarea{height:168px;padding-block:var(--space-3);resize:vertical}
   </div>
 
   <form method="post" novalidate>
-    <p class="notice">지금은 시안입니다. 제출해도 내용이 저장되거나 전송되지 않습니다.</p>
+    <p class="notice" id="notice">1기 모집을 준비하고 있습니다. 아직 지원서를 제출할 수 없습니다.</p>
     <fieldset style="margin-top:var(--space-6)"><legend>기본 정보</legend>
       <div class="pair">
         <div class="field"><label for="name">이름</label><input id="name" name="name" autocomplete="name" maxlength="30" required data-msg="이름을 적어 주세요."></div>
@@ -105,7 +106,7 @@ textarea{height:168px;padding-block:var(--space-3);resize:vertical}
       <p class="hint">이름, 학과, 학번, 연락처, 이메일과 지원서에 적은 내용을 1기 선발과 결과 안내, 합격자의 동아리 활동 운영에만 씁니다. 불합격자의 정보는 결과 발표 후 30일이 지나면, 합격자의 정보는 활동이 끝나면 지체 없이 삭제합니다.</p>
       <div class="field" style="margin:0"><label class="agree" for="agree"><input id="agree" name="agree" type="checkbox" required data-msg="동의해야 지원할 수 있습니다."><span>개인정보 수집과 이용에 동의합니다</span></label></div>
     </fieldset>
-    <button class="btn">지원서 제출</button>
+    <button class="btn" id="send" disabled aria-describedby="notice">모집 준비 중</button>
   </form>
 
   <section class="done" tabindex="-1" hidden>
@@ -116,6 +117,11 @@ textarea{height:168px;padding-block:var(--space-3);resize:vertical}
 </main>
 
 <script>
+// 개발용(내 컴퓨터)에서만 제출을 켠다. 백엔드를 배포하면 이 조건을 없앤다
+if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+  const send = document.getElementById('send'); send.disabled = false; send.textContent = '지원서 제출';
+  document.getElementById('notice').textContent = '개발용 화면입니다. 아직 백엔드가 없어 제출해도 저장되지 않습니다.';
+}
 const form = document.querySelector('form'), done = document.querySelector('.done');
 const fields = [...form.querySelectorAll('[data-msg]')], groups = [...form.querySelectorAll('[data-need]')];
 const picked = g => !!g.querySelector(':checked');
