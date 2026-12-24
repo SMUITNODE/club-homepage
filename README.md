@@ -45,6 +45,6 @@ npx supabase@3.8.0 functions deploy apply --workdir backend --remote --use-api
 ## 남은 일
 
 - 동아리 이름과 로고
-- 모집 기간, 지원 자격, 결과 안내일
+- 모집 기간, 결과 안내일
 - 실제 서비스 화면과 활동 기록으로 예시 바꾸기
 - 공개 접수 전: 봇 차단, 활동이 끝난 합격자 정보 삭제 방법
