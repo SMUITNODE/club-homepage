@@ -1,5 +1,5 @@
 // 폼의 검사는 우회할 수 있어 서버에서 다시 본다. 규칙은 frontend/apply.html과 맞춘다
-const PARTS = ['기획', '디자인', '개발'];
+const PARTS = ['디자인', '개발'];
 const ACTS = ['팀 프로젝트', '웹사이트 분석과 기여', '정기 세미나', '데모데이', '직접 입력'];
 
 const text = (v: unknown, max: number, re = /./) => {

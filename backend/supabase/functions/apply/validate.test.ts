@@ -13,7 +13,7 @@ test('올바른 지원서는 저장할 값으로 바뀐다', () => {
 test('틀린 칸을 찾아낸다', () => {
   const cases: [string, unknown, string][] = [
     ['name', '  ', 'name'], ['sid', '20a', 'student_id'], ['tel', '123', 'phone'], ['email', 'a', 'email'],
-    ['part', [], 'parts'], ['part', ['미정'], 'parts'], ['act', ['실서비스 기여'], 'activities'], ['act', ['직접 입력'], 'activity_etc'], ['term', '2년', 'term'],
+    ['part', [], 'parts'], ['part', ['기획'], 'parts'], ['act', ['실서비스 기여'], 'activities'], ['act', ['직접 입력'], 'activity_etc'], ['term', '2년', 'term'],
     ['idea', '가'.repeat(501), 'idea'], ['github', 'https://example.com/a', 'github'], ['agree', 'true', 'agree'], ['name', { a: 1 }, 'name'],
   ];
   for (const [key, value, bad] of cases) assert.deepEqual(validate({ ...ok, [key]: value }).bad, [bad], key);
