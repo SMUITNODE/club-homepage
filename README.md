@@ -1,12 +1,13 @@
 # 동아리 홈페이지
 
-선문대학교 개발 학술 동아리 홈페이지의 디자인 시안입니다. 동아리 이름은 아직 정하지 않아 `[동아리 이름]`으로 비워 두었습니다.
+선문대학교 IT 개발 학술 동아리 홈페이지의 디자인 시안입니다. 동아리 이름은 아직 정하지 않아 `[동아리 이름]`으로 비워 두었습니다.
 
 | 파일 | 내용 |
 |---|---|
 | `frontend/index.html` | 소개. 스크롤에 따라 바뀌는 3D 장면 (Three.js) |
 | `frontend/activity.html` | 활동. 개발 블로그, 세미나 영상, 사진. 지금 내용은 모두 예시 |
-| `frontend/recruit.html` | 1기 지원 폼. 공개 사이트에서는 제출을 막아 두었고, 개발용에서는 이 컴퓨터의 테스트 데이터베이스에 저장 |
+| `frontend/recruit.html` | 모집 안내. 포지션과 모집 단계 |
+| `frontend/apply.html` | 1기 지원 폼. 공개 사이트에서는 제출을 막아 두었고, 개발용에서는 이 컴퓨터의 테스트 데이터베이스에 저장 |
 | `frontend/tokens.css` | 색, 글자, 간격 등 디자인 토큰 |
 | `frontend/tokens-preview.html` | 디자인 토큰 미리보기 |
 
@@ -40,11 +41,11 @@ npx supabase@3.8.0 db push --workdir backend --remote
 npx supabase@3.8.0 functions deploy apply --workdir backend --remote --use-api
 ```
 
-모집을 열려면 `recruitments` 테이블에 기수와 기간을 넣고, `frontend/recruit.html`의 공개용 `API` 주소를 채웁니다.
+모집을 열려면 `recruitments` 테이블에 기수와 기간을 넣고, `frontend/apply.html`의 공개용 `API` 주소를 채웁니다.
 
 ## 남은 일
 
 - 동아리 이름과 로고
-- 모집 기간, 결과 안내일
+- 모집 기간, 서류 결과일, 면접 날짜와 방식, 최종 결과 안내일, OT 날짜
 - 실제 서비스 화면과 활동 기록으로 예시 바꾸기
 - 공개 접수 전: 봇 차단, 활동이 끝난 합격자 정보 삭제 방법
