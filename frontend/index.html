@@ -126,7 +126,7 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
     <h2>네 가지 활동</h2>
     <ul class="list">
       <li><a href="#team"><b>팀 프로젝트</b><span>팀을 꾸려 새 서비스를 처음부터 만듭니다</span></a></li>
-      <li><a href="#contribute"><b>운영 중인 웹사이트 분석과 기여</b><span>웹사이트를 분석하고, 고도화 기획이 생기면 기여합니다</span></a></li>
+      <li><a href="#contribute"><b>운영 중인 웹사이트 분석과 기여</b><span>웹사이트를 분석하고, 고도화 계획 수립 후 기여합니다</span></a></li>
       <li><a href="#seminar"><b>정기 개발 세미나</b><span>개발하며 배운 것을 발표하고 묻습니다</span></a></li>
       <li><a href="#demoday"><b>데모데이</b><span>만든 결과물을 시연하고 의견을 듣습니다</span></a></li>
     </ul>
@@ -134,7 +134,7 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
 
   <section class="scene" id="team" data-look="dark"><div class="pin"><div class="copy">
     <h2>팀을 꾸려 새 서비스를 만듭니다</h2>
-    <p>동아리원끼리 팀을 이뤄 기획부터 출시까지 맡습니다. 각자 만든 조각을 쌓아 서비스 하나를 완성합니다.</p>
+    <p>동아리원끼리 팀을 이뤄 기획부터 출시까지 맡습니다.</p>
   </div></div></section>
 
   <section class="scene" data-look="dark"><div class="pin"><div class="copy">
@@ -144,7 +144,7 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
 
   <section class="scene" id="contribute" data-look="light"><div class="pin"><div class="copy">
     <h2>운영 중인 웹사이트 분석과&nbsp;기여</h2>
-    <p>총학생회 웹사이트와 포트폴리오 웹사이트 <span class="nb">‘작업대’의</span> 구조와 코드를 분석하며 화면, 서버, 데이터가 어떻게 이어지는지 배웁니다. 기여는 고도화 기획이 생기면 진행합니다.</p>
+    <p>총학생회 웹사이트와 포트폴리오 웹사이트 <span class="nb">‘작업대’의</span> 구조와 코드를 분석하며 화면, 서버, 데이터가 어떻게 이어지는지 배웁니다. 기여는 고도화 계획 수립 후 진행합니다.</p>
   </div></div></section>
 
   <section class="scene" id="seminar" data-look="dark"><div class="pin"><div class="copy">
@@ -222,7 +222,7 @@ const faces = {
   cal: h => { h.text('행사 일정', .3, .45, .34); for (let i = 0; i < 28; i++) h.box(.3 + i % 7 * .38, .85 + (i / 7 | 0) * .45, .29, .34, [9, 10, 19].includes(i) ? GREEN : '#eff3f1', .06); },
   partner: h => { h.text('제휴 업체', .3, .4, .3); [0, 1, 2, 3].forEach(i => h.box(.3 + i * .62, .7, .5, .38, i === 1 ? LIME : SOFT, .08)); },
   suggest: h => { h.text('건의함', .3, .4, .3); h.box(.3, .7, 1.8, .38, '#eff3f1', .08); h.box(2.2, .7, .5, .38, GREEN, .08); },
-  next: h => { h.text('기획이', .3, .55, .44); h.text('생기면', .3, 1.08, .44); h.line(2.5, 1.6, 2.5, 2.4, INK, .12); h.line(2.1, 2, 2.9, 2, INK, .12); },
+  next: h => { h.text('계획', .3, .55, .44); h.text('수립 후', .3, 1.08, .44); h.line(2.5, 1.6, 2.5, 2.4, INK, .12); h.line(2.1, 2, 2.9, 2, INK, .12); },
   f1: h => { h.box(.3, .24, 2.6, .12, SOFT, .05); h.box(3.2, .24, 1.4, .12, SOFT, .05); },
   f2: h => { h.box(.3, .24, 1.8, .12, SOFT, .05); }
 };
