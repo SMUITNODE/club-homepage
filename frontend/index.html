@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[동아리 이름] 소개</title>
+<title>Orbit 소개</title>
 <meta name="description" content="팀 프로젝트, 운영 중인 웹사이트 분석과 기여, 정기 개발 세미나, 데모데이를 하는 선문대학교 IT 개발 학술 동아리">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbit">
+<meta property="og:title" content="Orbit 소개">
+<meta property="og:description" content="팀 프로젝트, 운영 중인 웹사이트 분석과 기여, 정기 개발 세미나, 데모데이를 하는 선문대학교 IT 개발 학술 동아리">
+<meta property="og:url" content="https://sunmoonunivdev.github.io/club-homepage/">
+<meta property="og:image" content="https://sunmoonunivdev.github.io/club-homepage/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="logo.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -14,6 +26,7 @@ body{font:var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-
 /* 장면마다 바탕을 바꾼다. 색은 모두 tokens.css에서 가져온다 */
 body[data-look=green]{--bg:var(--green-600);--text:#fff;--text-sub:#fff;--brand:#fff;--brand-hover:var(--green-100);--on-brand:var(--green-700);--control-line:#fff}
 body[data-look=light]{--bg:var(--green-100);--text-sub:var(--gray-700);--control-line:#5f7a69}
+body[data-look=mint]{--bg:var(--green-200);--text-sub:var(--gray-700);--brand:var(--green-700);--brand-hover:var(--green-800);--control-line:#477257}
 
 #stage{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y}
 main{position:relative;pointer-events:none}
@@ -38,6 +51,7 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
 .top{position:fixed;inset:0 0 auto;z-index:5;background:var(--bg);transition:background-color 600ms var(--ease)}
 .top>div{height:64px;max-width:calc(1280px + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
 .top a{color:inherit;text-decoration:none;white-space:nowrap}
+.top .logo{color:var(--brand);transition:color 600ms var(--ease)}
 .top nav{display:flex;gap:var(--space-5)}
 .top nav a{font-weight:var(--weight-medium);padding-block:var(--space-2)}
 .top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
@@ -100,7 +114,7 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
   .btn{margin-top:var(--space-3)}
   .list span{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.top{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.top,.top .logo{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -108,7 +122,7 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
 <a class="skip" href="#main">본문으로 바로가기</a>
 <canvas id="stage" aria-hidden="true"></canvas>
 <header class="top"><div>
-  <a href="#main"><b>[동아리 이름]</b></a>
+  <a class="logo" href="#main" aria-label="Orbit"><svg class="logo-mark" aria-hidden="true"><use href="img/logo.svg#mark"/></svg><svg class="logo-word" aria-hidden="true"><use href="img/logo.svg#word"/></svg></a>
   <nav aria-label="주 메뉴"><a href="#main" aria-current="page">소개</a><a href="activity.html">활동</a><a href="recruit.html">리쿠르팅</a></nav>
 </div></header>
 <nav class="acts" aria-label="활동 소개"><a href="#team">팀 프로젝트</a><a href="#contribute">웹사이트 분석과 기여</a><a href="#seminar">정기 세미나</a><a href="#demoday">데모데이</a></nav>
@@ -117,8 +131,8 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
 <main id="main">
   <section class="scene" data-look="green"><div class="pin"><div class="copy">
     <h1>쓰이는 서비스를<br>만드는 개발&nbsp;동아리</h1>
-    <p>[동아리 이름]은 선문대학교 IT 개발 학술 동아리입니다. 팀을 꾸려 새 서비스를 만들고, 배운 것을 세미나에서 나눕니다. 첫 기수인 1기를 모집합니다.</p>
-    <div class="btns"><a class="btn" href="recruit.html">1기 리쿠르팅 신청</a><a class="btn line" href="#what">어떤 활동을 하나요</a></div>
+    <p>Orbit은 선문대학교 IT 개발 학술 동아리입니다. 팀을 꾸려 새 서비스를 만들고, 배운 것을 세미나에서 나눕니다. <span data-open="지금 첫 기수인 1기를 모집하고 있습니다." data-closed="1기 모집은 끝났습니다.">3월에 첫 기수인 1기를 모집합니다.</span></p>
+    <div class="btns"><a class="btn" href="recruit.html" data-open="1기 지원하기">1기 모집 안내</a><a class="btn line" href="#what">어떤 활동을 하나요</a></div>
     <small>조각을 눌러 보세요.</small>
   </div></div></section>
 
@@ -132,12 +146,12 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
     </ul>
   </div></div></section>
 
-  <section class="scene" id="team" data-look="dark"><div class="pin"><div class="copy">
+  <section class="scene" id="team" data-look="mint"><div class="pin"><div class="copy">
     <h2>팀을 꾸려 새 서비스를 만듭니다</h2>
     <p>동아리원끼리 팀을 이뤄 기획부터 출시까지 맡습니다.</p>
   </div></div></section>
 
-  <section class="scene" data-look="dark"><div class="pin"><div class="copy">
+  <section class="scene" data-look="mint"><div class="pin"><div class="copy">
     <h2>목표는 실제&nbsp;출시까지</h2>
     <p>팀 프로젝트는 출시를 목표로 잡습니다. 완성한 서비스를 사람들이 직접 쓸 수 있게 내놓는 것까지 해 봅니다.</p>
   </div></div></section>
@@ -147,7 +161,7 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
     <p>총학생회 웹사이트와 포트폴리오 웹사이트 <span class="nb">‘작업대’의</span> 구조와 코드를 분석하며 화면, 서버, 데이터가 어떻게 이어지는지 배웁니다. 기여는 고도화 계획 수립 후 진행합니다.</p>
   </div></div></section>
 
-  <section class="scene" id="seminar" data-look="dark"><div class="pin"><div class="copy">
+  <section class="scene" id="seminar" data-look="mint"><div class="pin"><div class="copy">
     <h2 class="long">막혔던 문제, 서로의 개발 지식을 나누는 정기&nbsp;세미나</h2>
     <p>개발하면서 어디서 막혔고 어떻게 풀었는지, 모두가 알았으면 하는 개발 지식을 발표하고, 서로 묻고 답합니다.</p>
   </div></div></section>
@@ -158,12 +172,21 @@ h2{font-size:clamp(2rem,1.2rem + 3.2vw,3.75rem)}
   </div></div></section>
 
   <section class="scene" data-look="green"><div class="pin"><div class="copy">
-    <h2 class="long">함께 <span>[동아리 이름]을</span> 만들어나갈 초기&nbsp;멤버를 모집합니다</h2>
+    <h2 class="long">함께 <span>Orbit을</span> 만들어나갈 초기&nbsp;멤버를 모집합니다</h2>
     <p>첫 모집인 1기의 자리가 비어 있습니다. 서비스를 만들고, 배운 것을 나누고, 발표할 사람을 기다립니다.</p>
-    <a class="btn" href="recruit.html">1기 리쿠르팅 신청</a>
+    <a class="btn" href="recruit.html" data-open="1기 지원하기">1기 모집 안내</a>
     <small>초록 조각을 눌러 빈자리를 채워 보세요.</small>
   </div></div></section>
 </main>
+<footer class="site-foot"><div>
+  <div><b>Orbit</b><p>선문대학교 IT 개발 학술 동아리</p></div>
+  <ul aria-label="문의처">
+    <li><span>인스타그램</span>[인스타그램 계정]</li>
+    <li><span>이메일</span>[문의용 이메일]</li>
+    <li><span>깃허브</span><a href="https://github.com/SunmoonUnivDev">SunmoonUnivDev</a></li>
+  </ul>
+</div></footer>
+<script src="recruit.js"></script>
 
 <script type="module">
 import * as THREE from 'three';
@@ -176,6 +199,8 @@ const smooth = f => f * f * (3 - 2 * f);
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const narrow = matchMedia('(max-width:1200px)');
 const scenes = $$('.scene'), copies = $$('.copy');
+const stage = document.getElementById('stage'), siteFoot = document.querySelector('.site-foot');
+let lift = 0; // 하단 영역이 올라온 만큼 3D 장면도 글과 함께 올린다
 
 /* 활동 목록을 가리키면 같은 활동의 블록이 떠오른다 */
 let lit = -1;
@@ -185,13 +210,13 @@ const actNav = document.querySelector('.acts'), actLinks = $$('.acts a'), actOf 
 /* ---------- 스크롤 위치: 0은 첫 장면, 1은 둘째 장면 … ---------- */
 function progress() {
   const vh = innerHeight; let t = 0;
+  lift = Math.max(0, vh - siteFoot.getBoundingClientRect().top); stage.style.transform = lift ? `translateY(${-lift}px)` : '';
   scenes.forEach((s, i) => { if (i) t += clamp(1 - s.getBoundingClientRect().top / vh); });
   scenes.forEach((s, i) => { copies[i].style.opacity = calm.matches ? 1 : clamp(1.25 - Math.abs(t - i) * 2.5); copies[i].style.visibility = Math.abs(t - i) > .6 ? 'hidden' : ''; });
   const act = actOf[Math.round(t)];
   actNav.classList.toggle('show', act >= 0);
   actLinks.forEach((a, i) => i === act ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   document.body.dataset.look = scenes[Math.round(t)].dataset.look;
-  if (scenes[Math.round(t)].dataset.look === 'dark') document.body.dataset.theme = 'dark'; else delete document.body.dataset.theme;
   return t;
 }
 let t = progress();
@@ -378,7 +403,7 @@ async function start() {
   /* 누르기와 가리키기 */
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(9, 9), look = { x: 0, y: 0 };
   const hit = () => { ray.setFromCamera(ptr, cam); const r = ray.intersectObjects(blocks.map(b => b.skins.find(s => s.visible)).filter(Boolean))[0]; if (!r) return; let o = r.object; while (o.parent !== world) o = o.parent; return blocks.find(b => b.m === o); };
-  const aim = e => ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+  const aim = e => ptr.set(e.clientX / innerWidth * 2 - 1, 1 - (e.clientY + lift) / innerHeight * 2);
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { aim(e); if (e.target !== canvas) ptr.set(9, 9); look.x = e.clientX / innerWidth - .5; look.y = e.clientY / innerHeight - .5; } }, { passive: true });
   const groupOf = [0, 0, 0, 1, 3, 2, 2, 3, 3, 3, 1]; // 한눈에 보기에서 조각이 속한 활동
   let held = 0, snap = 0, wave = -99;
@@ -444,7 +469,7 @@ async function start() {
     const e = smooth(f), S = shots[a], E = shots[b], at = n => mix(S[n], E[n], e);
     const plate = at(4);
     for (const [m, n] of [[server, 5], [data, 6]]) { m.position.y = at(n) - (1 - plate) * 1.5; m.scale.setScalar(Math.max(plate, .001)); m.visible = plate > .02; }
-    floor.position.y = at(7); floor.material.opacity = mix(document.body.dataset.look === 'dark' ? .5 : .2, .2, plate);
+    floor.position.y = at(7);
 
     const small = narrow.matches, low = innerHeight <= 480, quiet = calm.matches ? 0 : 1;
     az = mix(az, at(0) + look.x * .22 * quiet, ease(10)); el = mix(el, at(1) + look.y * .12 * quiet, ease(10));

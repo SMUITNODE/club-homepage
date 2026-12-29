@@ -1,0 +1,11 @@
+/* 모든 페이지의 하단 영역 */
+.site-foot{position:relative;z-index:1;background:var(--gray-950);color:#fff}
+.site-foot>div{max-width:calc(1280px + 2*var(--gutter));margin-inline:auto;padding:var(--space-7) var(--gutter);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-5) var(--space-8)}
+.site-foot b{font-size:var(--text-h3);line-height:var(--leading-heading)}
+.site-foot p{color:var(--gray-300)}
+.site-foot ul{list-style:none;padding:0;display:grid;gap:var(--space-1)}
+.site-foot li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:var(--space-3)}
+.site-foot li span{color:var(--gray-300)}
+.site-foot a{color:inherit;text-underline-offset:4px}
+.site-foot a:hover{color:var(--green-300)}
+.site-foot :focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:var(--radius-sm)}

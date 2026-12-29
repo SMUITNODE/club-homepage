@@ -1,6 +1,6 @@
-# 동아리 홈페이지
+# Orbit 홈페이지
 
-선문대학교 IT 개발 학술 동아리 홈페이지의 디자인 시안입니다. 동아리 이름은 아직 정하지 않아 `[동아리 이름]`으로 비워 두었습니다.
+선문대학교 IT 개발 학술 동아리 Orbit 홈페이지의 디자인 시안입니다.
 
 | 파일 | 내용 |
 |---|---|
@@ -9,6 +9,10 @@
 | `frontend/recruit.html` | 모집 안내. 포지션과 모집 단계 |
 | `frontend/apply.html` | 1기 지원 폼. 공개 사이트에서는 제출을 막아 두었고, 개발용에서는 이 컴퓨터의 테스트 데이터베이스에 저장 |
 | `frontend/tokens.css` | 색, 글자, 간격 등 디자인 토큰 |
+| `frontend/logo.css`, `frontend/img/logo.svg` | 머리말 로고. 심볼이 돌고 크기는 화면 너비를 따른다 |
+| `frontend/recruit.js` | 모집 상태. 시작일과 마감일을 적으면 모든 페이지의 문구와 버튼이 바뀐다 |
+| `frontend/footer.css` | 모든 페이지의 하단 영역 |
+| `frontend/img/og.png` | 링크를 공유할 때 보이는 그림 |
 | `frontend/tokens-preview.html` | 디자인 토큰 미리보기 |
 
 ## 실행
@@ -41,11 +45,12 @@ npx supabase@3.8.0 db push --workdir backend --remote
 npx supabase@3.8.0 functions deploy apply --workdir backend --remote --use-api
 ```
 
-모집을 열려면 `recruitments` 테이블에 기수와 기간을 넣고, `frontend/apply.html`의 공개용 `API` 주소를 채웁니다.
+모집을 열려면 `recruitments` 테이블에 기수와 기간을 넣고, 같은 기간을 `frontend/recruit.js`에 적은 뒤, `frontend/apply.html`의 `PUBLIC_API` 주소를 채웁니다. 이 컴퓨터에서는 주소 뒤에 `?recruit=open`이나 `?recruit=closed`를 붙여 화면을 미리 볼 수 있습니다.
 
 ## 남은 일
 
-- 동아리 이름과 로고
-- 모집 기간, 서류 결과일, 면접 날짜와 방식, 최종 결과 안내일, OT 날짜
+- 모집 기간, 서류 결과일, 면접 날짜, 최종 결과 안내일, OT 날짜
+- 정기 모임 요일과 장소, 일주일 활동 시간, 회비, 휴학생 지원 여부
+- 문의용 인스타그램과 이메일
 - 실제 서비스 화면과 활동 기록으로 예시 바꾸기
 - 공개 접수 전: 봇 차단, 활동이 끝난 합격자 정보 삭제 방법

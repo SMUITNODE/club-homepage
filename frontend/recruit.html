@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[동아리 이름] 리쿠르팅</title>
+<title>Orbit 리쿠르팅</title>
 <meta name="description" content="선문대학교 IT 개발 학술 동아리 1기 모집 포지션과 모집 단계">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbit">
+<meta property="og:title" content="Orbit 리쿠르팅">
+<meta property="og:description" content="선문대학교 IT 개발 학술 동아리 1기 모집 포지션과 모집 단계">
+<meta property="og:url" content="https://sunmoonunivdev.github.io/club-homepage/recruit.html">
+<meta property="og:image" content="https://sunmoonunivdev.github.io/club-homepage/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="logo.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;margin:0}
 html{scrollbar-gutter:stable}
@@ -24,11 +36,34 @@ nav a:hover,[aria-current]{text-decoration:underline;text-decoration-thickness:2
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);align-items:center;padding-block:var(--space-6) var(--space-8)}
 .hero img{display:block;width:100%;max-width:520px;height:auto;justify-self:end}
 h1{font-size:var(--text-h1);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}
-.hero p{margin-top:var(--space-4);font-size:var(--text-lead)}
+.hero h1+p{margin-top:var(--space-4);font-size:var(--text-lead)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-5);margin-top:var(--space-5)}
 dt{font-weight:var(--weight-bold)}dd{margin:0}
 .btn{display:inline-flex;align-items:center;height:52px;margin-top:var(--space-6);padding-inline:var(--space-5);border-radius:var(--radius-md);background:#fff;color:var(--green-800);font-weight:var(--weight-medium);text-decoration:none;transition:background-color var(--duration-fast) var(--ease),transform var(--duration-fast) var(--ease)}
 .btn:hover{background:var(--green-100)}.btn:active{transform:scale(.98)}
+
+/* 모집 상태 */
+[hidden]{display:none!important}
+.badge{display:inline-block;margin-bottom:var(--space-4);padding:6px 12px;border-radius:var(--radius-sm);background:var(--yellow-400);color:var(--gray-950);font-size:var(--text-small);font-weight:var(--weight-bold);line-height:1.4}
+
+/* 왼쪽 제목, 오른쪽 목록 */
+.fit,.terms{background:#fff}
+.faq{background:var(--green-100)}
+:is(.fit,.terms,.faq) :focus-visible{outline-color:var(--gray-900)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-5) var(--space-8);align-items:start}
+.rows{display:block;list-style:none;margin:0;padding:0;border-top:1px solid var(--gray-900)}
+.rows>*{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--space-1) var(--space-5);align-items:baseline;padding-block:var(--space-4);border-bottom:1px solid var(--gray-300)}
+.rows b,.rows dt{font-size:var(--text-h3);font-weight:var(--weight-bold);line-height:var(--leading-heading)}
+.rows span,.rows dd{color:var(--gray-600)}
+
+.faq details{border-bottom:1px solid var(--green-600)}
+.faq details:first-child{border-top:1px solid var(--green-600)}
+.faq summary{display:flex;justify-content:space-between;gap:var(--space-4);padding-block:var(--space-4);font-size:var(--text-lead);font-weight:var(--weight-bold);line-height:var(--leading-heading);list-style:none;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:1em;text-align:center;font-weight:var(--weight-regular)}
+.faq [open] summary::after{content:"−"}
+.faq summary:hover{color:var(--green-700)}
+.faq details p{padding-block:var(--space-2) var(--space-5);color:var(--gray-700);text-wrap:pretty}
 
 section{padding-block:var(--space-9)}
 h2{font-size:var(--text-h1);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight)}
@@ -58,6 +93,7 @@ ol p{color:var(--gray-300)}
 
 @media (max-width:960px){
   .hero{gap:var(--space-6)}
+  .split{grid-template-columns:minmax(0,1fr)}
   .jobs{gap:var(--space-4)}
   .job header{padding:var(--space-5)}
   .job>div{margin-inline:var(--space-5)}
@@ -68,6 +104,7 @@ ol p{color:var(--gray-300)}
   .hero{grid-template-columns:minmax(0,1fr);padding-block:var(--space-5) var(--space-7)}
   .hero img{justify-self:center;max-width:300px}
   section{padding-block:var(--space-8)}
+  .rows>*{grid-template-columns:minmax(0,1fr)}
   .jobs{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
   ol{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
   ol li{display:grid;grid-template-columns:40px minmax(0,1fr)}
@@ -80,17 +117,29 @@ ol p{color:var(--gray-300)}
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
-<div class="green"><header class="in"><a href="index.html"><b>[동아리 이름]</b></a><nav aria-label="주 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html" aria-current="page">리쿠르팅</a></nav></header></div>
+<div class="green"><header class="in"><a class="logo" href="index.html" aria-label="Orbit"><svg class="logo-mark" aria-hidden="true"><use href="img/logo.svg#mark"/></svg><svg class="logo-word" aria-hidden="true"><use href="img/logo.svg#word"/></svg></a><nav aria-label="주 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html" aria-current="page">리쿠르팅</a></nav></header></div>
 <main id="main">
   <div class="green"><div class="in hero">
     <div>
+      <p class="badge" data-open="모집 중" data-closed="1기 모집 마감">3월 모집 예정</p>
       <h1>1기를 모집합니다</h1>
       <p>팀을 꾸려 서비스를 함께 만들어 갈 첫 멤버를 찾습니다.</p>
-      <dl><dt>모집 기간</dt><dd>[시작일] ~ [마감일]</dd><dt>지원 자격</dt><dd>선문대학교 재학생, 전공·학년 무관</dd></dl>
-      <a class="btn" href="apply.html">지원서 작성하기</a>
+      <dl><dt>모집 기간</dt><dd data-period>[시작일] ~ [마감일]</dd><dt>지원 자격</dt><dd>선문대학교 재학생, 전공·학년 무관</dd></dl>
+      <a class="btn" href="apply.html" data-open="지원서 작성하기" data-closed="">지원서 미리 보기</a>
     </div>
     <img src="img/team.webp" width="844" height="638" alt="">
   </div></div>
+
+  <section class="fit"><div class="in split">
+    <h2>이런 분을 찾습니다</h2>
+    <ul class="rows">
+      <li><b>맡은 일을 끝까지 하는 분</b><span>바빠도 약속한 일을 마무리하고, 어려우면 미리 알립니다.</span></li>
+      <li><b>아이디어가 많은 분</b><span>불편한 점을 지나치지 않고 고칠 방법을 떠올립니다.</span></li>
+      <li><b>먼저 움직이는 분</b><span>필요하면 교수님이나 전산실에도 직접 문의합니다.</span></li>
+      <li><b>배우려는 분</b><span>모르는 것은 찾아보고, 물어보고, 다시 해 봅니다.</span></li>
+      <li><b>함께 만드는 분</b><span>의견이 달라도 이야기하며 더 나은 답을 찾습니다.</span></li>
+    </ul>
+  </div></section>
 
   <section class="roles"><div class="in">
     <h2>모집 포지션</h2>
@@ -111,17 +160,49 @@ ol p{color:var(--gray-300)}
     </div>
   </div></section>
 
+  <section class="terms"><div class="in split">
+    <h2>이렇게 활동합니다</h2>
+    <dl class="rows">
+      <div><dt>정기 모임</dt><dd>주 1회, [요일과 시간]</dd></div>
+      <div><dt>장소</dt><dd>[모임 장소]</dd></div>
+      <div><dt>활동 시간</dt><dd>정기 모임을 포함해 일주일에 [시간]</dd></div>
+      <div><dt>활동 기간</dt><dd>1학기 또는 1년. 지원서에서 고릅니다.</dd></div>
+      <div><dt>회비</dt><dd>[회비]</dd></div>
+    </dl>
+  </div></section>
+
   <section class="steps"><div class="in">
     <h2>모집 단계</h2>
     <ol>
-      <li><h3>지원서 제출</h3><p class="when">[시작일] ~ [마감일]</p><p>이 홈페이지에서 지원서를 작성해 제출합니다.</p></li>
+      <li><h3>지원서 제출</h3><p class="when" data-period>[시작일] ~ [마감일]</p><p>이 홈페이지에서 지원서를 작성해 제출합니다.</p></li>
       <li><h3>서류 검토</h3><p class="when">[서류 결과일]</p><p>운영진이 지원서를 읽고, 면접을 볼 분께 일정을 알려 드립니다.</p></li>
-      <li><h3>면접</h3><p class="when">[면접 날짜]</p><p>지원서를 바탕으로 이야기를 나눕니다.</p></li>
+      <li><h3>면접</h3><p class="when">[면접 날짜]</p><p>직접 만나 15분 정도 지원서를 바탕으로 이야기를 나눕니다.</p></li>
       <li><h3>최종 결과 안내</h3><p class="when">[안내일]</p><p>적어 주신 연락처나 이메일로 알려 드립니다.</p></li>
       <li><h3>첫 OT</h3><p class="when">[OT 날짜]</p><p>1기가 처음 모여 한 학기 활동을 시작합니다.</p></li>
     </ol>
-    <a class="btn" href="apply.html">지원서 작성하기</a>
+    <a class="btn" href="apply.html" data-open="지원서 작성하기" data-closed="">지원서 미리 보기</a>
+  </div></section>
+
+  <section class="faq"><div class="in split">
+    <div><h2>자주 묻는 질문</h2><p class="sub">더 궁금한 점은 인스타그램 [인스타그램 계정]이나 [문의용 이메일]로 물어보세요.</p></div>
+    <div>
+      <details><summary>개발이나 디자인을 처음 해도 되나요?</summary><p>네. 경험이 없어도 지원할 수 있습니다. 웹과 앱의 기초부터 함께 배웁니다.</p></details>
+      <details><summary>휴학생도 지원할 수 있나요?</summary><p>[휴학생 지원 여부]</p></details>
+      <details><summary>코딩 테스트가 있나요?</summary><p>없습니다. 지원서와 면접으로 선발합니다.</p></details>
+      <details><summary>면접은 어떻게 진행하나요?</summary><p>직접 만나 15분 정도 이야기합니다. 지원서에 적은 내용과 지금까지 해 본 일을 여쭤봅니다. 개발 지식을 시험하지 않습니다.</p></details>
+      <details><summary>다른 동아리와 함께해도 되나요?</summary><p>네. 다만 정기 모임에 꾸준히 참여할 수 있어야 합니다.</p></details>
+      <details><summary>시험 기간에도 모이나요?</summary><p>중간고사와 기말고사 기간에는 정기 모임을 쉽니다.</p></details>
+    </div>
   </div></section>
 </main>
+<footer class="site-foot"><div>
+  <div><b>Orbit</b><p>선문대학교 IT 개발 학술 동아리</p></div>
+  <ul aria-label="문의처">
+    <li><span>인스타그램</span>[인스타그램 계정]</li>
+    <li><span>이메일</span>[문의용 이메일]</li>
+    <li><span>깃허브</span><a href="https://github.com/SunmoonUnivDev">SunmoonUnivDev</a></li>
+  </ul>
+</div></footer>
+<script src="recruit.js"></script>
 </body>
 </html>

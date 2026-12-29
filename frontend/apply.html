@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[동아리 이름] 1기 지원서</title>
+<title>Orbit 1기 지원서</title>
 <meta name="description" content="선문대학교 IT 개발 학술 동아리 1기 지원">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbit">
+<meta property="og:title" content="Orbit 1기 지원서">
+<meta property="og:description" content="선문대학교 IT 개발 학술 동아리 1기 지원">
+<meta property="og:url" content="https://sunmoonunivdev.github.io/club-homepage/apply.html">
+<meta property="og:image" content="https://sunmoonunivdev.github.io/club-homepage/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="logo.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
@@ -77,11 +89,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
-<header><a href="index.html"><b>[동아리 이름]</b></a><nav aria-label="주 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html" aria-current="true">리쿠르팅</a></nav></header>
+<header><a class="logo" href="index.html" aria-label="Orbit"><svg class="logo-mark" aria-hidden="true"><use href="img/logo.svg#mark"/></svg><svg class="logo-word" aria-hidden="true"><use href="img/logo.svg#word"/></svg></a><nav aria-label="주 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html" aria-current="true">리쿠르팅</a></nav></header>
 <main id="main">
   <div class="side">
     <h1>1기 지원서</h1>
-    <dl><dt>모집 기간</dt><dd>[시작일] ~ [마감일]</dd><dt>지원 자격</dt><dd>선문대학교 재학생, 전공·학년 무관</dd><dt>최종 결과</dt><dd>[안내일]</dd></dl>
+    <dl><dt>모집 기간</dt><dd data-period>[시작일] ~ [마감일]</dd><dt>지원 자격</dt><dd>선문대학교 재학생, 전공·학년 무관</dd><dt>최종 결과</dt><dd>[안내일]</dd></dl>
     <a class="back" href="recruit.html">모집 포지션과 단계 보기</a>
   </div>
 
@@ -128,14 +140,26 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <a class="btn" href="index.html">소개로 돌아가기</a>
   </section>
 </main>
+<footer class="site-foot"><div>
+  <div><b>Orbit</b><p>선문대학교 IT 개발 학술 동아리</p></div>
+  <ul aria-label="문의처">
+    <li><span>인스타그램</span>[인스타그램 계정]</li>
+    <li><span>이메일</span>[문의용 이메일]</li>
+    <li><span>깃허브</span><a href="https://github.com/SunmoonUnivDev">SunmoonUnivDev</a></li>
+  </ul>
+</div></footer>
 <div class="saved" id="saved" aria-hidden="true"></div>
 
+<script src="recruit.js"></script>
 <script>
-// 지원서를 받을 주소. 공개용이 빈칸이면 제출을 막아 둔다. 수퍼베이스에 배포한 뒤 그 주소를 넣으면 접수가 열린다
+// 지원서를 받을 주소. 수퍼베이스에 배포한 뒤 PUBLIC_API에 그 주소를 넣는다.
+// 공개 사이트에서는 주소가 있고 recruit.js의 모집 기간 안일 때만 접수가 열린다
 const DEV = ['localhost', '127.0.0.1'].includes(location.hostname);
-const API = DEV ? 'http://127.0.0.1:54321/functions/v1/apply' : '';
+const PUBLIC_API = '';
+const API = DEV ? 'http://127.0.0.1:54321/functions/v1/apply' : recruitState === 'open' ? PUBLIC_API : '';
 const send = document.getElementById('send'), notice = document.getElementById('notice'), fail = document.getElementById('fail');
 if (API) { send.disabled = false; send.textContent = '지원서 제출'; notice.hidden = !DEV; }
+if (!DEV && recruitState === 'closed') { send.textContent = '모집 마감'; notice.textContent = '1기 모집이 끝나 지원서를 제출할 수 없습니다.'; }
 if (DEV) notice.textContent = '개발용 화면입니다. 이 컴퓨터의 테스트 데이터베이스에 저장되니 실제 개인정보는 적지 마세요.';
 const form = document.querySelector('form'), done = document.querySelector('.done');
 const fields = [...form.querySelectorAll('[data-msg]')], groups = [...form.querySelectorAll('[data-need]')];

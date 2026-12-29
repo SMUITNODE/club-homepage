@@ -1,0 +1,13 @@
+/* 머리말 로고. 색은 쓰는 곳의 글자색을 따르고, 해만 늘 노란색이다.
+   크기는 --logo-size 하나로 정한다. 글자는 심볼과 같은 비율로 따라온다. */
+.logo{--logo-size:clamp(42px,36px + 1.4vw,56px);display:inline-flex;align-items:center;gap:calc(var(--logo-size)*.13);height:var(--logo-size)}
+.logo svg{display:block;flex:none}
+.logo-mark{width:var(--logo-size);height:var(--logo-size);animation:orbit 12s linear infinite}
+.logo-word{width:calc(var(--logo-size)*1.584);height:calc(var(--logo-size)*.5636)}
+@keyframes orbit{to{transform:rotate(1turn)}}
+
+.logo:hover .logo-mark,.logo:focus-visible .logo-mark{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.logo-mark{animation:none}}
+/* 작은 휴대폰에서는 메뉴 자리를 남기고, 접는 휴대폰의 바깥 화면처럼 아주 좁으면 심볼만 남긴다 */
+@media (max-width:339px){.logo{--logo-size:30px}}
+@media (max-width:319px){.logo .logo-word{display:none}}
