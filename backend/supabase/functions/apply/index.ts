@@ -2,7 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { validate } from './validate.ts';
 
 // ponytail: 자동 반복 제출은 학번 중복만 막는다. 공개 접수를 켜기 전에 Turnstile 같은 봇 차단을 붙인다
-const ORIGINS = ['https://sunmoonunivdev.github.io', 'http://localhost:4173', 'http://127.0.0.1:4173'];
+const ORIGINS = ['https://smuitnode.github.io', 'http://localhost:4173', 'http://127.0.0.1:4173'];
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
 Deno.serve(async (req) => {

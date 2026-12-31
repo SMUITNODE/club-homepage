@@ -28,7 +28,7 @@ python -m http.server 4173 --directory frontend
 
 ## 배포
 
-`main`에 올리면 `frontend/` 폴더만 https://sunmoonunivdev.github.io/club-homepage/ 에 배포됩니다. 비밀번호와 키는 `.env`에 두고 저장소에 올리지 않습니다.
+`main`에 올리면 `frontend/` 폴더만 https://smuitnode.github.io/club-homepage/ 에 배포됩니다. 비밀번호와 키는 `.env`에 두고 저장소에 올리지 않습니다.
 
 ## 백엔드
 
