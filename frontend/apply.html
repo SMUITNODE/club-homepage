@@ -3,85 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[동아리 이름] 1기 지원서</title>
-<meta name="description" content="선문대학교 IT 개발 학술 동아리 1기 지원">
+<title>ITNODE 1기 지원서</title>
+<meta name="description" content="선문대학교 IT 개발 학술 동아리 ITNODE(잇노드) 1기 지원">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
 <style>
-*{box-sizing:border-box;margin:0}
-[hidden]{display:none!important}
-html{scrollbar-gutter:stable}
-body{font:var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-sans);color:var(--text);background:var(--green-600);word-break:keep-all;overflow-wrap:anywhere}
-body>header,main{max-width:calc(1280px + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
-body>header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);color:#fff}
-nav{display:flex;gap:var(--space-5);font-weight:var(--weight-medium)}
-header a{color:inherit;text-decoration:none;white-space:nowrap;padding-block:var(--space-2)}
-nav a:hover,[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
-:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-header :focus-visible{outline-color:#fff;outline-offset:4px;border-radius:var(--radius-sm)}
-.skip{position:absolute;left:-999px}.skip:focus{left:var(--space-4);top:var(--space-4);z-index:9;background:#fff;color:var(--text);padding:var(--space-3)}
+body{background:var(--soft)}
+main{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start;padding-block:clamp(32px,4vw,64px) 0}
+.side{position:sticky;top:120px}
+.side h1{font-size:clamp(2rem,1.6rem + 1.6vw,3rem)}
+dl{display:grid;gap:4px;margin-top:28px}
+dt{font-weight:700}dd{margin:0 0 14px;color:var(--sub)}
+.back{display:inline-block;margin-top:8px;padding-block:8px;color:var(--blue-dark);font-weight:600;text-underline-offset:5px}
+.top .btn[aria-current]{color:#fff}
 
-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-8);align-items:start;padding-block:var(--space-7) var(--space-9)}
-.side{position:sticky;top:var(--space-6);color:#fff}
-h1{font-size:var(--text-h1);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}
-dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-5);margin-top:var(--space-5)}
-dt{font-weight:var(--weight-bold)}dd{margin:0}
-.back{display:inline-block;margin-top:var(--space-5);padding-block:var(--space-2);color:inherit;font-weight:var(--weight-medium);text-underline-offset:4px}
-.side :focus-visible{outline-color:#fff}
-
-form,.done{background:#fff;border-radius:var(--radius-lg);padding:var(--space-7)}
-.notice{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--green-100);color:var(--green-800);font-size:var(--text-small)}
-fieldset{border:0;padding:0;min-width:0;margin-top:var(--space-7)}
-legend{padding:0;font-size:var(--text-h3);font-weight:var(--weight-bold);line-height:var(--leading-heading)}
-.hint{color:var(--text-sub);font-size:var(--text-small);margin-top:var(--space-1)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--space-4)}
-.field{margin-top:var(--space-5)}
-.field>label{display:block;font-weight:var(--weight-medium)}
-.field>label i{font-style:normal;font-weight:var(--weight-regular);color:var(--text-sub);font-size:var(--text-small)}
-input:not([type=checkbox],[type=radio]),textarea{display:block;width:100%;margin-top:var(--space-2);padding:0 var(--space-4);height:48px;border:1px solid var(--control-line);border-radius:var(--radius-md);background:#fff;color:inherit;font:inherit}
-textarea{height:168px;padding-block:var(--space-3);resize:vertical}
+form,.done{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,56px)}
+.notice{padding:12px 16px;border-radius:12px;background:var(--blue-50);color:#1b3aa8;font-size:var(--small)}
+fieldset{border:0;padding:0;min-width:0;margin-top:48px}
+legend{padding:0;font-size:var(--h3);font-weight:700;line-height:1.4}
+.hint{color:var(--sub);font-size:var(--small);margin-top:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.field{margin-top:24px}
+.field>label{display:block;font-weight:500}
+.field>label i{font-style:normal;font-weight:400;color:var(--sub);font-size:var(--small)}
+input:not([type=checkbox],[type=radio]),textarea{display:block;width:100%;margin-top:8px;padding:0 16px;height:48px;border:1px solid var(--control);border-radius:12px;background:#fff;color:inherit;font:inherit}
+textarea{height:168px;padding-block:12px;resize:vertical}
 [aria-invalid=true]{border-color:var(--danger)!important}
-.foot{display:flex;justify-content:space-between;gap:var(--space-4);font-size:var(--text-small);line-height:1.5}
-.err{color:var(--danger);margin-top:var(--space-1);font-size:var(--text-small);line-height:1.5}
-.count{color:var(--text-sub);margin:var(--space-1) 0 0 auto;font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
-.chips label{position:relative;display:flex;align-items:center;height:44px;padding-inline:var(--space-4);border:1px solid var(--control-line);border-radius:var(--radius-md);font-weight:var(--weight-medium);cursor:pointer;transition:background-color var(--duration-fast) var(--ease)}
+.tally{display:flex;justify-content:space-between;gap:16px;font-size:var(--small);line-height:1.5}
+.err{color:var(--danger);margin-top:4px;font-size:var(--small);line-height:1.5}
+.count{color:var(--sub);margin:4px 0 0 auto;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips label{position:relative;display:flex;align-items:center;height:44px;padding-inline:16px;border:1px solid var(--control);border-radius:12px;font-weight:500;cursor:pointer;transition:background-color .15s var(--ease)}
 .chips input{position:absolute;opacity:0}
-.chips label:hover{background:var(--gray-100)}
-.chips label:has(:checked){background:var(--green-700);border-color:var(--green-700);color:#fff}
-.chips label:has(:focus-visible){outline:2px solid var(--text);outline-offset:2px}
-.field>.agree{display:flex;gap:var(--space-3);align-items:flex-start;margin-top:var(--space-4);cursor:pointer}
-.agree input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--brand)}
-.btn{font:var(--weight-medium) var(--text-body)/1 var(--font-sans);height:52px;margin-top:var(--space-6);padding-inline:var(--space-5);border:0;border-radius:var(--radius-md);background:var(--brand);color:var(--on-brand);cursor:pointer;transition:background-color var(--duration-fast) var(--ease),transform var(--duration-fast) var(--ease)}
-a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.btn:hover{background:var(--brand-hover)}.btn:active{transform:scale(.98)}
-.btn:disabled{background:var(--gray-100);color:var(--gray-600);cursor:not-allowed;transform:none}
-.draft{margin-top:var(--space-3);color:var(--text-sub);font-size:var(--text-small)}
-.draft button{min-height:44px;padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.saved{position:fixed;left:50%;bottom:var(--space-5);translate:-50% 0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--gray-900);color:#fff;font-size:var(--text-small);line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--duration-base) var(--ease)}
+.chips label:hover{background:var(--blue-50);border-color:var(--blue)}
+.chips label:has(:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.chips label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.field>.agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}
+.agree input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--blue)}
+#send{margin-top:32px;min-width:200px}
+.done .btn{margin-top:32px}
+.btn:disabled{background:#e6e9ef;color:var(--sub);cursor:not-allowed;transform:none}
+.draft{margin-top:12px;color:var(--sub);font-size:var(--small)}
+.draft button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.saved{position:fixed;left:50%;bottom:24px;translate:-50% 0;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:var(--small);line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .24s var(--ease)}
 .saved.on{opacity:1}
-.done h2{font-size:var(--text-h2);line-height:var(--leading-heading)}
-.done p{margin-top:var(--space-3)}
+.done h2{font-size:var(--h2);line-height:1.4}
+.done p{margin-top:12px}
 
-@media (max-width:960px){
-  main{grid-template-columns:minmax(0,1fr);gap:var(--space-7);padding-block:var(--space-5) var(--space-8)}
+@media (max-width:900px){
+  main{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
 }
 @media (max-width:600px){
-  nav{gap:var(--space-4)}
-  form,.done{padding:var(--space-5) var(--space-4)}
+  form,.done{margin-inline:calc(var(--gutter)*-1 + 8px);border-radius:20px}
   .pair{grid-template-columns:1fr}
-  .btn{width:100%}
+  #send,.done .btn{width:100%}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
-<header><a href="index.html"><b>[동아리 이름]</b></a><nav aria-label="주 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html" aria-current="true">리쿠르팅</a></nav></header>
-<main id="main">
+<header class="top"><div class="in">
+  <a class="mark" href="index.html">ITNODE</a>
+  <nav aria-label="주 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html" aria-current="true">리쿠르팅</a><a class="btn small" href="apply.html" aria-current="page">지원하기</a></nav>
+</div></header>
+<main id="main" class="in">
   <div class="side">
     <h1>1기 지원서</h1>
-    <dl><dt>모집 기간</dt><dd>[시작일] ~ [마감일]</dd><dt>지원 자격</dt><dd>선문대학교 재학생, 전공·학년 무관</dd><dt>최종 결과</dt><dd>[안내일]</dd></dl>
+    <dl><dt>모집 기간</dt><dd>추후 안내</dd><dt>지원 자격</dt><dd>선문대학교 재학생, 전공·학년 무관</dd><dt>최종 결과</dt><dd>추후 안내</dd></dl>
     <a class="back" href="recruit.html">모집 포지션과 단계 보기</a>
   </div>
 
@@ -91,7 +80,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <p>작성 내용은 이 브라우저에 자동 저장됩니다. 제출해야 지원이 완료됩니다.</p>
       <span id="draftState"></span> <button id="drop" type="button" hidden>모두 지우기</button>
     </div>
-    <fieldset style="margin-top:var(--space-6)"><legend>기본 정보</legend>
+    <fieldset style="margin-top:32px"><legend>기본 정보</legend>
       <div class="pair">
         <div class="field"><label for="name">이름</label><input id="name" name="name" autocomplete="name" maxlength="30" required data-msg="이름을 적어 주세요."></div>
         <div class="field"><label for="major">학과</label><input id="major" name="major" maxlength="40" required data-msg="학과를 적어 주세요."></div>
@@ -104,7 +93,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="chips"><label><input type="checkbox" name="part" value="디자인">디자인</label><label><input type="checkbox" name="part" value="개발">개발</label></div>
     </fieldset>
     <fieldset data-need="해 보고 싶은 활동을 하나 이상 골라 주세요."><legend>해 보고 싶은 활동</legend><p class="hint">여러 개를 고를 수 있습니다.</p>
-      <div class="chips"><label><input type="checkbox" name="act" value="팀 프로젝트">팀 프로젝트</label><label><input type="checkbox" name="act" value="웹사이트 분석과 기여">웹사이트 분석과 기여</label><label><input type="checkbox" name="act" value="정기 세미나">정기 세미나</label><label><input type="checkbox" name="act" value="데모데이">데모데이</label><label><input type="checkbox" name="act" value="직접 입력" id="etc">직접 입력</label></div>
+      <div class="chips"><label><input type="checkbox" name="act" value="팀 프로젝트">팀 프로젝트</label><label><input type="checkbox" name="act" value="서비스 분석 및 기여">서비스 분석 및 기여</label><label><input type="checkbox" name="act" value="정기 세미나">정기 세미나</label><label><input type="checkbox" name="act" value="데모데이">데모데이</label><label><input type="checkbox" name="act" value="직접 입력" id="etc">직접 입력</label></div>
       <div class="field" hidden><label for="actEtc">하고 싶은 활동</label><input id="actEtc" name="actEtc" maxlength="50" disabled required data-msg="하고 싶은 활동을 적어 주세요."></div>
     </fieldset>
     <fieldset data-need="희망 활동 기간을 골라 주세요."><legend>희망 활동 기간</legend>
@@ -128,12 +117,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <a class="btn" href="index.html">소개로 돌아가기</a>
   </section>
 </main>
+<footer class="foot"><div class="in"><p><b>ITNODE</b> 선문대학교 IT 개발 학술 동아리</p><nav aria-label="아래 메뉴"><a href="index.html">소개</a><a href="activity.html">활동</a><a href="recruit.html">리쿠르팅</a><a href="apply.html">지원서</a></nav></div></footer>
 <div class="saved" id="saved" aria-hidden="true"></div>
 
 <script>
 // 지원서를 받을 주소. 공개용이 빈칸이면 제출을 막아 둔다. 수퍼베이스에 배포한 뒤 그 주소를 넣으면 접수가 열린다
 const DEV = ['localhost', '127.0.0.1'].includes(location.hostname);
-const API = DEV ? 'http://127.0.0.1:54321/functions/v1/apply' : '';
+const API = DEV ? 'http://127.0.0.1:45321/functions/v1/apply' : '';
 const send = document.getElementById('send'), notice = document.getElementById('notice'), fail = document.getElementById('fail');
 if (API) { send.disabled = false; send.textContent = '지원서 제출'; notice.hidden = !DEV; }
 if (DEV) notice.textContent = '개발용 화면입니다. 이 컴퓨터의 테스트 데이터베이스에 저장되니 실제 개인정보는 적지 마세요.';
@@ -148,7 +138,7 @@ for (const el of [...fields, ...groups]) {
   (el.dataset.need ? el : el.closest('.field')).append(p); el.err = p; el.setAttribute('aria-describedby', p.id);
 }
 for (const t of form.querySelectorAll('textarea')) {
-  const foot = document.createElement('div'); foot.className = 'foot'; if (t.err) foot.append(t.err);
+  const foot = document.createElement('div'); foot.className = 'tally'; if (t.err) foot.append(t.err);
   t.count = document.createElement('p'); t.count.className = 'count'; foot.append(t.count); t.after(foot);
 }
 function check(el) {

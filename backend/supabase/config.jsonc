@@ -2,12 +2,13 @@
   "$schema": "https://supabase.com/schemas/config/v1.json",
   // 기본값과 다른 것만 적는다. 지원서 접수에 쓰지 않는 기능은 꺼 둔다
   "project_id": "club-homepage",
+  // 포트는 49152 아래로 둔다. 그 위는 윈도우가 예약해 막을 때가 있다
   "api": {
-    "port": 54321,
+    "port": 45321,
     "auto_expose_new_tables": false // 새 테이블은 권한을 직접 주기 전까지 밖에서 볼 수 없다
   },
-  "db": { "port": 54322, "major_version": 17 },
-  "studio": { "enabled": true, "port": 54323 },
+  "db": { "port": 45322, "major_version": 17 },
+  "studio": { "enabled": true, "port": 45323 },
   "edge_runtime": { "enabled": true, "deno_version": 2 },
   "functions": {
     "apply": { "verify_jwt": false } // 지원자는 로그인하지 않는다. 검사는 함수 안에서 한다
