@@ -31,7 +31,8 @@ main{overflow-x:clip}
 @supports (animation-timeline:scroll()){.top{animation:edge linear both;animation-timeline:scroll();animation-range:0 40px}@keyframes edge{to{border-color:var(--line)}}}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px}
 .top a{text-decoration:none;white-space:nowrap}
-.mark{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;padding-block:8px}
+.mark{display:inline-flex;align-items:center;gap:.36em;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;padding-block:8px}
+.mark::before{content:"";width:1.24em;height:1.3em;background:url(img/logo.svg) center/contain no-repeat}
 .top nav{display:flex;align-items:center;gap:clamp(12px,2.6vw,36px);font-weight:500}
 .top nav a:not(.btn){padding-block:10px;transition:color .15s}
 .top nav a:not(.btn):hover{color:var(--blue)}

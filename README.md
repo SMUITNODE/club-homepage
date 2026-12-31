@@ -10,6 +10,9 @@
 | `frontend/apply.html` | 1기 지원 폼. 공개 사이트에서는 제출을 막아 두었고, 개발용에서는 이 컴퓨터의 테스트 데이터베이스에 저장 |
 | `frontend/site.css` | 네 페이지가 함께 쓰는 색, 글자, 머리말, 버튼 |
 | `frontend/models.js` | 3D 모형 (Three.js). `data-model`이 붙은 자리에 그린다. 조각이 떨어져 놓이고 떠오르는 움직임은 `play()`에 있다 |
+| `frontend/img/logo.svg`, `favicon.svg` | 로고와 브라우저 탭 아이콘 |
+| `frontend/img/mascot-*.svg` | 마스코트. 접수 완료 화면과 활동 페이지의 빈자리에 쓴다 |
+| `frontend/img/og.png` | 주소를 공유할 때 나오는 그림 |
 | `frontend/img/m-*.webp` | 3D가 켜지기 전이나 안 되는 기기에서 보이는 그림. 모형을 바꾸면 다시 뽑는다 |
 | `frontend/tokens.css`, `tokens-preview.html` | 예전 초록 디자인의 토큰. 지금 페이지에서는 쓰지 않는다 |
 
@@ -49,7 +52,6 @@ npx supabase@3.8.0 functions deploy apply --workdir backend --remote --use-api
 
 ## 남은 일
 
-- 동아리 로고
 - 모집 기간, 서류 결과일, 면접 날짜와 방식, 최종 결과 안내일, OT 날짜
 - 날짜가 정해지면 `recruit.html`과 `apply.html`의 "추후 안내"를 바꾸기
 - 실제 서비스 화면과 활동 기록으로 예시 바꾸기
